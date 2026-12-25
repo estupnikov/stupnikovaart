@@ -6,7 +6,7 @@ function jump(id){let e=document.getElementById(id);e.tabIndex=-1;e.focus({preve
 function backArt(){$('.art').focus({preventScroll:true});scrollTo(0,0)}
 function openBox(label,content){$('#cap').textContent=label;$('#inside').innerHTML=content;$('#box').className='full';$('#box').showModal()}
 function view(){openBox(title,'<img alt="Full painting" src="'+pics[0]+'">')}
-function zoom(i){openBox(notes[i][0],'<div role="img" aria-label="Painting detail" class=zoom style="'+pos(i)+'"></div>')}
+function zoom(i){const d=document.getElementById('n'+i);openBox(d.querySelector('summary').textContent,'<div role="img" aria-label="Painting detail" class=zoom style="'+d.querySelector('.crop').getAttribute('style')+'"></div>')}
 function detail(btn){openBox(btn.dataset.title,'<div class=zoom style="'+btn.firstElementChild.getAttribute('style')+';background-size:275%"></div>')}
 $('#box').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}
 function closePanel(){$('#panel').hidden=true;backArt()}
