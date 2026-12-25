@@ -16,7 +16,7 @@ main>[data-back]+.spread{margin-top:5px}
 @media(max-width:760px){.guide{font-size:17px}.guide .choices{display:grid;gap:2px}.guide h2{font-size:27px}main>[data-back]{margin-left:5%}}
 
 /* The motto reads as a caption, with the navigation one step larger. */
-header .logo em{font-size:15px;line-height:1.32;opacity:.8;text-wrap:balance}
+header .logo em{font-size:15px;line-height:1.32;opacity:.7;text-wrap:balance}
 header .logo em br{display:none}
 header nav{font-size:19px}
 @media(max-width:1300px){
