@@ -364,3 +364,21 @@ nav a,.note,.look,.handbuy,.scribble,.bot{touch-action:manipulation}
  .wall img{height:39vw}
  .intro h1{font-size:clamp(32px,4vw,42px)}
 }
+.logo em{max-width:none;text-wrap:wrap}
+@media(max-width:440px){.logo em{font-size:clamp(14px,4vw,16px)}.logo img{width:37px}.logo{gap:7px}}
+.annotated .art{grid-row:2}
+.annotated .handbuy,.annotated .look{grid-row:3}
+.margins{grid-column:1/-1;grid-row:1;display:flex;justify-content:space-between;align-items:end;gap:4px}
+.margins a{display:flex;align-items:center;gap:4px;min-height:44px;font:clamp(20px,5.6cqw,28px)/1.1 Hand;transform:rotate(-4deg);touch-action:manipulation}
+.margins a::before{content:'↘';font:20px Book}
+.margins a:last-child{transform:rotate(4deg);flex-direction:row-reverse}
+.margins a:last-child::before{content:'↙'}
+.journal{margin-bottom:26px}
+.journal details{padding:0 0 6px}
+.journal summary,.journal details[open] summary{font-size:clamp(23px,2.4vw,30px);line-height:1.15}
+.journal .link{display:inline-block;margin-bottom:12px}
+#canvas{scroll-margin:20px}
+.song{margin-top:16px}
+.song label{display:block;font:25px Hand}
+.song audio{display:block;width:100%;max-width:380px;height:44px;margin-top:5px}
+@media(max-width:760px){.annotated{padding-top:2px}.intro h1{max-width:none}}
