@@ -58,7 +58,7 @@ function initDelivery(){
   const lines=estimate(art,country)
   const add=(tag,text,parent=results)=>{const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
   add('strong',art.name+' · €'+art.price)
-  if(country==='United States')add('small','Postal service for commercial paintings to the US is unconfirmed.')
+  if(country==='United States')add('small','I can’t offer Slovenská pošta for US purchases. Its published US service covers printed documents and eligible gifts only.')
   if(!lines.length)add('p','I’ll check insured delivery for your country. Please include the destination in your email.')
   for(const item of lines){
    const label=add('label','')
@@ -66,17 +66,53 @@ function initDelivery(){
    label.append(item.name+' · €'+item.amount.toFixed(2))
    add('small',item.note,label)
   }
-  const buy=add('a','Buy');buy.className='solid'
+  const buy=add('button','Buy');buy.className='solid'
+  buy.onclick=()=>reviewRequest(art,'Buy original')
   const update=()=>{
    const index=Array.from(results.querySelectorAll('input')).findIndex(r=>r.checked)
    const pref=lines[index]
    quotes.set(art.url,route+'\n'+(pref?pref.name+' · estimate €'+pref.amount.toFixed(2):'Please compare insured shipping options.'))
-   buy.href=draftFor(art,'Buy original');refresh()
+   refresh()
   }
   results.onchange=update;update()
-  add('small','Buy opens a draft email. Send it to request the original. No payment is taken.')
+  add('small','Review your request before sending. No payment is taken.')
   results.scrollIntoView({block:'nearest'})
  }
  document.querySelectorAll('.ship').forEach(button=>button.onclick=window.openShipping)
 }
 initDelivery()
+
+function reviewRequest(art,action){
+ const question=action==='Question'
+ const draft=new URL(draftFor(art,action))
+ const dlg=document.createElement('dialog')
+ dlg.className='helper request'
+ dlg.setAttribute('aria-labelledby','requestTitle')
+ dlg.innerHTML=`<div class="bar"><em id="requestTitle"></em><button aria-label="Close" class="close">×</button></div>
+ <strong></strong><div class="requestInfo"></div>
+ <label><span></span><textarea rows="4" maxlength="700"></textarea></label>
+ <div class="helpLinks"><a class="solid">Open email app</a><button type="button">Copy message</button></div>
+ <small role="status"></small><small>Send the draft to stupnikova.art@gmail.com from your email app. Nothing is sent automatically.</small>`
+ document.body.append(dlg)
+ const el=s=>dlg.querySelector(s)
+ el('#requestTitle').textContent=question?'Ask me about this painting':'Review your order'
+ el('strong').textContent=art.name+(question?'':' · €'+art.price)
+ el('.requestInfo').textContent=question?'I’ll reply by email.':(quotes.get(art.url)||'Delivery to be confirmed.')+'\nI’ll confirm availability, insured delivery and payment details by email. No payment is taken here.'
+ el('span').textContent=question?'Your question':'Note or destination (optional)'
+ const body=draft.searchParams.get('body')
+ const update=()=>{
+  draft.searchParams.set('body',body+el('textarea').value)
+  el('a').href=draft.href.replaceAll('+','%20')
+  el('[role=status]').textContent=''
+ }
+ el('textarea').oninput=update;update()
+ el('.helpLinks button').onclick=async()=>{
+  const text=draft.searchParams.get('body')
+  try{await navigator.clipboard.writeText(text);el('[role=status]').textContent='Copied. Paste into your email app.'}
+  catch{el('[role=status]').textContent=text}
+ }
+ el('.close').onclick=()=>dlg.close()
+ dlg.onclose=()=>dlg.remove()
+ dlg.showModal()
+ if(question)el('textarea').focus()
+}

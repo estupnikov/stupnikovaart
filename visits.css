@@ -89,3 +89,12 @@ dialog.helper{font:17px/1.4 Book;box-sizing:border-box;width:min(94vw,520px);pad
 #delivery-info details{margin:14px 0}
 #delivery-info summary{font:inherit;cursor:pointer;display:list-item}
 .helper[open]>*{flex-shrink:0}
+
+main>.choices{margin:12px 0 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;font:18px/1.35 Book}
+main>.choices a{min-height:36px}
+.guide details{margin:14px 0}
+.guide summary{cursor:pointer;display:list-item}
+.request textarea{display:block;box-sizing:border-box;width:100%;margin:6px 0;padding:8px;font:18px/1.35 Book;background:#fff9ed;border:1px solid #a68d71}
+.requestInfo,.request [role=status]{white-space:pre-line;overflow-wrap:anywhere}
+.request .helpLinks{display:flex;flex-wrap:wrap;gap:8px}
+.request .helpLinks .solid{padding:9px 16px}

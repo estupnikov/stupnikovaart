@@ -11,6 +11,7 @@ function detail(btn){openBox(btn.dataset.title,'<div class=zoom style="'+btn.fir
 $('#box').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}
 function closePanel(){$('#panel').hidden=true;backArt()}
 function panelOpen(k){
+ if(k==='question'){reviewRequest(currentArt,'Question');return}
  if(k==='shipping'){openShipping();return}
  const go=(id,label)=>`<button onclick="panelOpen('${id}')">${label}</button>`
  const link=what=>`<a id="orderDraft" class="link" data-action="${what}" href="${draftFor(currentArt,what,k==='monthly'?6:null)}">Draft an email to Tania</a>`
@@ -20,7 +21,7 @@ function panelOpen(k){
  const question=go('question','Ask Tania')
  const options={
  buy:['Buy · '+title,'Choose your preferred format',go('original','Original · €'+price)+go('print','Print on request')+ship],
- original:['Original · €'+price,'Delivery is calculated separately. You can also reserve the original or arrange monthly payments.',ship+pay+link('Buy original')],
+ original:['Original · €'+price,'Delivery is calculated separately. You can also reserve the original or arrange monthly payments.',`<button class="solid" onclick="reviewRequest(currentArt,'Buy original')">Review order</button>`+ship+pay],
  print:['Print enquiry','Tania will check whether a print is possible for this painting and confirm sizes and prices with you.',link('Print enquiry')],
  options:['Choose what suits you','A reservation holds the painting for an agreed time. Instalments spread the price over several months.',pay+buy],
  reserve:['Request a reservation','I can hold a painting for up to one month without payment. Please include the date you’d like me to hold the painting until. I’ll confirm the dates with you by email.',link('Reservation request')],
@@ -30,6 +31,6 @@ function panelOpen(k){
  if(k==='story'){closePanel();jump('story');return}
  if(!price&&!['print','question'].includes(k))return
  const [heading,text,actions]=options[k]
- $('#panelText').innerHTML=`<em>${heading}</em><div class=message>${text}</div><div class=actions>${actions}</div><div class=hint>Your email app opens a draft. Send it to request confirmation. No payment is taken here.</div>`
+ $('#panelText').innerHTML=`<em>${heading}</em><div class=message>${text}</div><div class=actions>${actions}</div><div class=hint>No payment is taken here. <a class="link" href="collecting.html#originals">How to order</a> · <a class="link" href="collecting.html#returns">Returns</a></div>`
  $('#panel').hidden=false;jump('panel')
 }
