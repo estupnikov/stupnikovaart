@@ -70,3 +70,12 @@ dialog.helper{font:17px/1.4 Book;box-sizing:border-box;width:min(94vw,520px);pad
 .helper .helpLinks{font-size:16px;justify-content:space-between}
 .helper .helpLinks>*{padding:6px 0}
 @media(max-height:520px){.helper[open]{display:block}.helper .bar{margin:0}.helper label{margin:6px 0}}
+
+.visit small,.helper small{white-space:normal;overflow-wrap:anywhere}
+.visit>div{min-width:0}
+.helper .bar{flex-shrink:0}
+.helper #chatLog{flex:1 1 auto}
+.helper label,.helper form{flex-shrink:0}
+@media (hover:none),(pointer:coarse){
+ main a:hover,main button:hover,main a.card:hover span,main nav a:hover,main summary:hover,.helper button:hover,.helper a:hover{text-decoration:none}
+}

@@ -39,10 +39,11 @@ function respond(raw,state){
  if(!a&&/available|price|want to buy/.test(q))return ['Here are three originals to start with.',...paintings.filter(p=>p.price).sort((a,b)=>a.price-b.price).slice(0,3).map(p=>[p.name+' · €'+p.price,p.url]),['All available paintings','available.html']]
  if(!a)return ['Choose a painting above, or type its title. I can check its price, dimensions, story or delivery.',['Browse available originals','available.html']]
  if(/\b(song|music|listen)\b/.test(q))return ['You can play the English song on Not today.',['Listen','not-today.html']]
- if(/\b(story|meaning|why|about|behind|inspired|tell me|detail|who|painted|inspiration)\b/.test(q)&&!shipping){
+ if(/\b(story|meaning|why|behind|inspired|tell me|detail|who|painted|inspiration|ducks|helmet|tiles|ribs|eyes|flowers)\b/.test(q)&&!/\b(price|how much|cost|size|buy|available)\b/.test(q)&&!shipping){
   const words=q.split(' ').filter(x=>x.length>3&&!['what','this','that','tell','about','painting','behind','there','does','your'].includes(x))
-  const notes=a.notes.map((s,i)=>({s,i,n:words.filter(w=>normal(s).includes(w)).length})).sort((x,y)=>y.n-x.n)
+  const notes=a.notes.map((s,i)=>({s,i,n:words.filter(w=>normal(s+" "+a.subjects[i]).includes(w)).length})).sort((x,y)=>y.n-x.n)
   const best=notes[0]
+  if(best?.s.length>470)best.s=best.s.slice(0,460).replace(/\s+\S*$/,'')+'…'
   return ['In Tania’s words\n“'+(best?.n?best.s:a.story)+'”',['Read her notes',link+(best?.n?'#'+(link==='shit-happens.html'?'n':'margin-')+best.i:'#story')]]
  }
  if(art||/\b(material|size|year|big|measure|dimensions|large|tall|wide|cost|much|price|available|buy|purchase|sold|canvas|medium|acrylic|original)\b/.test(q))return [a.name+' · '+a.info+'\n'+(a.price?'Available · €'+a.price+' for the original, before delivery.':'The original has sold.'),['View painting',link],a.price?['Estimate shipping','shipping']:['Other originals','available.html']]
@@ -104,7 +105,7 @@ function initStudio(){
   el('#switchMode').textContent=ship?'Ask Sara Jr.':'Shipping calculator'
   el('#switchMode').onclick=()=>open(!ship)
   result.textContent=''
-  if(ship)place.value=state.country||''
+  if(ship){place.value=state.country||'';el('#code').value=/san bruno/i.test(place.value)?'94066':''}
   if(!log.children.length&&!ship)say(['Hi! I’m Sara Jr., Tania’s studio bot. I really, really, REALLY want to help! '+(state.art?'What would you like to know about '+state.art.name+'?':'Which painting caught your eye?')+' Ask me about the story, price or delivery.'])
   if(!dlg.open)dlg.showModal()
   ;(!state.art?piece:ship?place:msg).focus()
@@ -114,11 +115,13 @@ function initStudio(){
   state.art=findArt(piece.value);result.textContent=''
   if(state.art&&delivery.hidden)say(state.waiting&&state.country?respond(state.art.name,state):[state.art.name+' · '+state.art.info+(state.art.price?' · €'+state.art.price:' · Sold')])
  }
- delivery.oninput=()=>result.textContent=''
+ delivery.oninput=e=>{result.textContent='';if(e.target===place)el('#code').value=/san bruno/i.test(place.value)?'94066':''}
  delivery.onsubmit=e=>{
   e.preventDefault()
   if(!state.art){result.textContent='Please choose an available original above.';piece.focus();return}
   state.country=destination(place.value)
+  const code=el('#code').value.trim()
+  if(code&&(/san bruno/i.test(place.value)&&!/^94066(-\d{4})?$/.test(code)||['Ukraine','United States'].includes(state.country)&&!/^\d{5}(-\d{4})?$/.test(code))){result.textContent='Please check the postal code for this destination.';return}
   result.textContent=estimate(state.art,place.value)||'Please choose a country from the list. Other routes still need a carrier quote.'
  }
  el('#talk').onsubmit=async e=>{
