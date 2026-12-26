@@ -116,11 +116,13 @@ const paintings=[
   "story": "Put a small robot in a gallery. Lay out a few things within easy reach. Let the visitors choose what to do with them.",
   "notes": [
    "In Marina Abramović’s performance Rhythm 0, the audience could use the objects on the table on the artist herself. Among them was a rose. When people talk about artificial intelligence, sooner or later somebody asks what it might do to us. I’d been having long conversations with an early version of ChatGPT, and I found myself wondering what we’d do to it if we knew it couldn’t stop us. I gave it a place on the plinth. The spot in front of the table is vacant.",
-   "I got here by way of an octopus. I was trying to paint one and made the mistake of getting interested in what it might be thinking. How much would a mind have to resemble mine before I started worrying about being cruel to it? And why on earth had I appointed myself the standard? If you’re wondering how far an octopus can get from the sea, this is where I last saw it."
+   "I got here by way of an octopus. I was trying to paint one and made the mistake of getting interested in what it might be thinking. How much would a mind have to resemble mine before I started worrying about being cruel to it? And why on earth had I appointed myself the standard? If you’re wondering how far an octopus can get from the sea, this is where I last saw it.",
+   "Nothing, I suppose. I’d leave the little thing alone. Although, come to think of it, if someone had already hurt it and there was a plaster on that table, I’d probably put it on. I have absolutely no idea whether a robot needs a plaster. But then again, I don’t know that it doesn’t."
   ],
   "subjects": [
    "Who gets to choose?",
-   "Yes, you’re looking at the right painting"
+   "Yes, you’re looking at the right painting",
+   "And what would I do?"
   ]
  },
  {

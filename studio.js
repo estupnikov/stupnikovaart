@@ -1,5 +1,18 @@
 const artFor=url=>paintings.find(a=>a.url===url)
 const currentArt=artFor(location.pathname.split('/').pop())
+// Set "reserved": true on the painting in catalog.js when a hold is confirmed.
+// Remove that flag to release it. Never reserve a work from a visitor's enquiry.
+for(const art of paintings.filter(a=>a.reserved)){
+ for(const card of document.querySelectorAll('a.card')){
+  if(card.getAttribute('href')!==art.url)continue
+  if(location.pathname.endsWith('/available.html'))card.remove()
+  else if(card.querySelector('b'))card.querySelector('b').textContent='Reserved · €'+art.price
+ }
+}
+if(currentArt?.reserved){
+ document.querySelector('.layout .price').textContent='Reserved · €'+currentArt.price
+ document.querySelectorAll('.layout .handbuy, .layout .ship, .layout .hint').forEach(el=>el.remove())
+}
 const quotes=new Map()
 function draftFor(art,action,months){
  const quote=quotes.get(art.url)
@@ -8,7 +21,7 @@ function draftFor(art,action,months){
   lines.push('Original · €'+art.price)
   if(months)lines.push(months+' monthly payments of about €'+(art.price/months).toFixed(2)+' before delivery')
   if(action==='Reservation request')lines.push('Please hold until: ')
-  if(quote)lines.push(quote,'Please confirm insured delivery and timing before payment.')
+  if(quote&&!months)lines.push(quote,'Please confirm insured delivery and timing before payment.')
  }
  return 'mailto:stupnikova.art@gmail.com?subject='+encodeURIComponent(lines[2])+'&body='+encodeURIComponent(lines.join('\r\n')+'\r\n\r\n')
 }
@@ -23,11 +36,11 @@ function initDelivery(){
  <label>Postal code (optional)<input autocomplete="postal-code" id="code" maxlength="12"></label>
  <button class="solid">Calculate shipping</button></form>
  <div id="estimates" aria-live="polite"></div>
- <small>Estimates use the country and packed size. Your postal code helps me confirm the route. I only ship insured originals. I’ll confirm cover, availability and cost before payment. Import charges may apply.</small>
+ <small>Estimates use the country and packed size. Your postal code helps me confirm the route. I only ship insured originals. I’ll confirm cover, availability and cost before you pay for delivery. You pay any <a href="collecting.html#customs" class="link">import duties, taxes and clearance fees</a> charged to you on arrival.</small>
  <a class="link" href="collecting.html#delivery-info">Delivery, damage &amp; returns →</a>`
  document.body.append(dlg)
  const el=s=>dlg.querySelector(s),piece=el('#piece'),place=el('#place'),code=el('#code'),results=el('#estimates')
- for(const a of paintings)if(a.price)piece.add(new Option(a.name+' · €'+a.price,a.url))
+ for(const a of paintings)if(a.price&&!a.reserved)piece.add(new Option(a.name+' · €'+a.price,a.url))
  for(const c of Object.keys(zones).sort())place.add(new Option(c,c))
  place.add(new Option('Other destination','Other'))
  el('.close').onclick=()=>dlg.close()
@@ -50,7 +63,7 @@ function initDelivery(){
   e.preventDefault()
   const art=artFor(piece.value),country=place.value,zip=code.value.trim()
   results.replaceChildren()
-  if(!art||!country)return
+  if(!art||art.reserved||!country)return
   if(zip&&((country==='United States'&&!/^\d{5}(-\d{4})?$/.test(zip))||(country==='Ukraine'&&!/^\d{5}$/.test(zip)))){
    results.textContent='Please check your postal code.';code.focus();return
   }
@@ -60,6 +73,19 @@ function initDelivery(){
   add('strong',art.name+' · €'+art.price)
   if(country==='United States')add('small','I can’t offer Slovenská pošta for US purchases. Its published US service covers printed documents and eligible gifts only.')
   if(!lines.length)add('p','I’ll check insured delivery for your country. Please include the destination in your email.')
+  const plan=art===currentArt && document.querySelector('#panel:not([hidden]) #estimateMonths')
+  if(plan){
+   for(const item of lines){
+    add('p',item.name+' · €'+item.amount.toFixed(2))
+    add('small',item.note)
+   }
+   add('p','Today’s estimates only. We’ll choose a carrier and confirm the shipping cost after your last instalment.')
+   const back=add('button','Back to instalments')
+   back.className='solid'
+   back.onclick=()=>{dlg.close();plan.focus()}
+   results.scrollIntoView({block:'nearest'})
+   return
+  }
   for(const item of lines){
    const label=add('label','')
    const radio=add('input','',label);radio.type='radio';radio.name='carrier';radio.checked=lines.length===1
@@ -83,6 +109,7 @@ function initDelivery(){
 initDelivery()
 
 function reviewRequest(art,action){
+ if(art.reserved&&action!=='Question')return
  const question=action==='Question'
  const draft=new URL(draftFor(art,action))
  const dlg=document.createElement('dialog')
@@ -97,7 +124,7 @@ function reviewRequest(art,action){
  const el=s=>dlg.querySelector(s)
  el('#requestTitle').textContent=question?'Ask me about this painting':'Review your order'
  el('strong').textContent=art.name+(question?'':' · €'+art.price)
- el('.requestInfo').textContent=question?'I’ll reply by email.':(quotes.get(art.url)||'Delivery to be confirmed.')+'\nI’ll confirm availability, insured delivery and payment details by email. No payment is taken here.'
+ el('.requestInfo').textContent=question?'I’ll reply by email.':(quotes.get(art.url)||'Delivery to be confirmed.')+'\nI’ll confirm availability, insured delivery and payment details by email. You pay any import charges due on arrival separately. No payment is taken here.'
  el('span').textContent=question?'Your question':'Note or destination (optional)'
  const body=draft.searchParams.get('body')
  const update=()=>{

@@ -12,6 +12,7 @@ $('#box').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();if(e.clientX
 function closePanel(){$('#panel').hidden=true;backArt()}
 function panelOpen(k){
  if(k==='question'){reviewRequest(currentArt,'Question');return}
+ if(currentArt?.reserved)return
  if(k==='shipping'){openShipping();return}
  const go=(id,label)=>`<button onclick="panelOpen('${id}')">${label}</button>`
  const link=what=>`<a id="orderDraft" class="link" data-action="${what}" href="${draftFor(currentArt,what,k==='monthly'?6:null)}">Draft an email to Tania</a>`
@@ -24,8 +25,8 @@ function panelOpen(k){
  original:['Original · €'+price,'Delivery is calculated separately. You can also reserve the original or arrange monthly payments.',`<button class="solid" onclick="reviewRequest(currentArt,'Buy original')">Review order</button>`+ship+pay],
  print:['Print enquiry','Tania will check whether a print is possible for this painting and confirm sizes and prices with you.',link('Print enquiry')],
  options:['Choose what suits you','A reservation holds the painting for an agreed time. Instalments spread the price over several months.',pay+buy],
- reserve:['Request a reservation','I can hold a painting for up to one month without payment. Please include the date you’d like me to hold the painting until. I’ll confirm the dates with you by email.',link('Reservation request')],
- monthly:['Pay in instalments',`Choose an example plan for the original, before shipping <label>Months <select id="estimateMonths" onchange="document.getElementById('orderDraft').href=draftFor(currentArt,'Instalment plan',this.value);document.getElementById('estimate').textContent=(${price}/this.value).toFixed(2)"><option>3</option><option selected>6</option><option>12</option></select></label>About €<span id=estimate>${(price/6).toFixed(2)}</span> a month. I reserve your painting after the first agreed payment and ship it after the last.`,link('Instalment plan')+ship],
+ reserve:['Request a reservation','I can hold a painting for up to one month without payment. Please include the date you’d like me to hold the painting until. I’ll confirm the dates by email. While it’s reserved, the painting stays in my studio unless we agree on an exhibition in advance.',link('Reservation request')],
+ monthly:['Pay in instalments',`Choose an example plan for the original, before shipping <label>Months <select id="estimateMonths" onchange="document.getElementById('orderDraft').href=draftFor(currentArt,'Instalment plan',this.value);document.getElementById('estimate').textContent=(${price}/this.value).toFixed(2)"><option>3</option><option selected>6</option><option>12</option></select></label>About €<span id=estimate>${(price/6).toFixed(2)}</span> a month. After your first payment, I keep the painting here for you. I won’t send it to an exhibition without your agreement. Shipping is an estimate today. We’ll choose a carrier after the last instalment and you’ll pay for delivery separately before I ship.`,link('Instalment plan')+ship],
  question:['Ask Tania','Your email will include the painting’s title. Add your question and send it when you’re ready.',link('Question')]
  }
  if(k==='story'){closePanel();jump('story');return}
