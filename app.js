@@ -11,6 +11,7 @@ function detail(btn){openBox(btn.dataset.title,'<div class=zoom style="'+btn.fir
 $('#box').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}
 function closePanel(){$('#panel').hidden=true;backArt()}
 function panelOpen(k){
+ if(k==='shipping'){openShipping();return}
  const go=(id,label)=>`<button onclick="panelOpen('${id}')">${label}</button>`
  const link=(what)=>`<a class=link href="mailto:stupnikova.art@gmail.com?subject=${encodeURIComponent(what+' — '+title)}">Draft an email to Tania</a>`
  const pay=go('reserve','Reserve')+go('monthly','Pay in instalments')
@@ -24,14 +25,11 @@ function panelOpen(k){
  options:['Choose what suits you','A reservation holds the painting for an agreed time. Instalments spread the price over several months.',pay+buy],
  reserve:['Request a reservation','Please include the date you’d like me to hold the painting until. I’ll confirm the dates with you by email.',link('Reservation request')],
  monthly:['Pay in instalments',`Choose an example plan for the original, before shipping <label>Months <select onchange="document.getElementById('estimate').textContent=(${price}/this.value).toFixed(2)"><option>3</option><option selected>6</option><option>12</option></select></label>About €<span id=estimate>${(price/6).toFixed(2)}</span> a month. Tania will confirm the plan with you.`,link('Instalment plan')+ship],
- shipping:['Calculate shipping','<label>Destination <input placeholder="Country"></label><label>Postal code <input size=10></label>Postal, DHL Express and FedEx rates are pending. Entering a destination here does not send your data.',link('Shipping estimate')+buy],
- bot:['Studio assistant · Preview','Oh, hello! I really, really, REALLY want to help! I know Tania’s paintings. What caught your eye?',go('story','Tell me about this painting')+(price?ship+go('budget','It’s a bit expensive'):go('print','Is a print possible?'))+question],
- budget:['Let’s find a way','If this is the one you keep coming back to, let’s see what we can do! Tania offers instalments over up to a year. You can also ask about a print.',go('monthly','Monthly payments')+go('print','Ask about a print')+'<a class=link href="available.html">More originals</a>'],
  question:['Ask Tania','Your email will include the painting’s title. Add your question and send it when you’re ready.',link('Question')]
  }
  if(k==='story'){closePanel();jump('story');return}
  if(!price&&!['print','bot','question'].includes(k))return
  const [heading,text,actions]=options[k]
- $('#panelText').innerHTML=`<em>${heading}</em><div class=message>${text}</div><div class=actions>${actions}</div><div class=hint>Studio preview · No automatic orders, payments or messages</div>`
+ $('#panelText').innerHTML=`<em>${heading}</em><div class=message>${text}</div><div class=actions>${actions}</div><div class=hint>Your email app opens a draft. Send it to request confirmation. No payment is taken here.</div>`
  $('#panel').hidden=false;jump('panel')
 }
