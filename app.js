@@ -13,7 +13,7 @@ function closePanel(){$('#panel').hidden=true;backArt()}
 function panelOpen(k){
  if(k==='shipping'){openShipping();return}
  const go=(id,label)=>`<button onclick="panelOpen('${id}')">${label}</button>`
- const link=(what)=>`<a class=link href="mailto:stupnikova.art@gmail.com?subject=${encodeURIComponent(what+' — '+title)}">Draft an email to Tania</a>`
+ const link=what=>`<a id="orderDraft" class="link" data-action="${what}" href="${draftFor(currentArt,what,k==='monthly'?6:null)}">Draft an email to Tania</a>`
  const pay=go('reserve','Reserve')+go('monthly','Pay in instalments')
  const ship=go('shipping','Calculate shipping')
  const buy=go('buy','Buy')
@@ -23,12 +23,12 @@ function panelOpen(k){
  original:['Original · €'+price,'Delivery is calculated separately. You can also reserve the original or arrange monthly payments.',ship+pay+link('Buy original')],
  print:['Print enquiry','Tania will check whether a print is possible for this painting and confirm sizes and prices with you.',link('Print enquiry')],
  options:['Choose what suits you','A reservation holds the painting for an agreed time. Instalments spread the price over several months.',pay+buy],
- reserve:['Request a reservation','Please include the date you’d like me to hold the painting until. I’ll confirm the dates with you by email.',link('Reservation request')],
- monthly:['Pay in instalments',`Choose an example plan for the original, before shipping <label>Months <select onchange="document.getElementById('estimate').textContent=(${price}/this.value).toFixed(2)"><option>3</option><option selected>6</option><option>12</option></select></label>About €<span id=estimate>${(price/6).toFixed(2)}</span> a month. Tania will confirm the plan with you.`,link('Instalment plan')+ship],
+ reserve:['Request a reservation','I can hold a painting for up to one month without payment. Please include the date you’d like me to hold the painting until. I’ll confirm the dates with you by email.',link('Reservation request')],
+ monthly:['Pay in instalments',`Choose an example plan for the original, before shipping <label>Months <select id="estimateMonths" onchange="document.getElementById('orderDraft').href=draftFor(currentArt,'Instalment plan',this.value);document.getElementById('estimate').textContent=(${price}/this.value).toFixed(2)"><option>3</option><option selected>6</option><option>12</option></select></label>About €<span id=estimate>${(price/6).toFixed(2)}</span> a month. I reserve your painting after the first agreed payment and ship it after the last.`,link('Instalment plan')+ship],
  question:['Ask Tania','Your email will include the painting’s title. Add your question and send it when you’re ready.',link('Question')]
  }
  if(k==='story'){closePanel();jump('story');return}
- if(!price&&!['print','bot','question'].includes(k))return
+ if(!price&&!['print','question'].includes(k))return
  const [heading,text,actions]=options[k]
  $('#panelText').innerHTML=`<em>${heading}</em><div class=message>${text}</div><div class=actions>${actions}</div><div class=hint>Your email app opens a draft. Send it to request confirmation. No payment is taken here.</div>`
  $('#panel').hidden=false;jump('panel')

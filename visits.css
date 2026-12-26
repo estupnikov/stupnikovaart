@@ -79,3 +79,13 @@ dialog.helper{font:17px/1.4 Book;box-sizing:border-box;width:min(94vw,520px);pad
 @media (hover:none),(pointer:coarse){
  main a:hover,main button:hover,main a.card:hover span,main nav a:hover,main summary:hover,.helper button:hover,.helper a:hover{text-decoration:none}
 }
+
+.cert{display:block;font:15px/1.35 Book;margin:8px 0}
+#estimates:not(:empty){border-top:1px solid #55320d55;padding-top:12px}
+#estimates label{cursor:pointer;background:#fff9ed;padding:10px;margin:9px 0;border:1px solid #55320d33}
+#estimates label:has(:checked){border-color:#765335}
+#estimates input{display:inline;width:auto;margin-right:8px;accent-color:#63472f}
+#estimates .solid{display:inline-block;padding:10px 24px}
+#delivery-info details{margin:14px 0}
+#delivery-info summary{font:inherit;cursor:pointer;display:list-item}
+.helper[open]>*{flex-shrink:0}
