@@ -33,6 +33,7 @@ function initDelivery(){
  <form id="delivery">
  <label>Painting<select id="piece" required><option value="">Choose a painting</option></select></label>
  <label>Country<select id="place" required><option value="">Choose a country</option></select></label>
+ <div role="status" id="usNotice" hidden style="margin:10px 0;padding:9px 13px;border-left:2px solid #977b57;background:#efe2c780"><span style="font:24px/1.2 Hand">For US buyers*</span><br>Slovenská pošta is currently not accepting commercial parcels to the US. To help with FedEx shipping costs, I’ll take 20% off the painting when I confirm your order.<small style="display:block;margin-top:5px">* Until postal service resumes. The listed price stays the same here. Shipping is charged separately.</small></div>
  <label>Postal code (optional)<input autocomplete="postal-code" id="code" maxlength="12"></label>
  <button class="solid">Calculate shipping</button></form>
  <div id="estimates" aria-live="polite"></div>
@@ -43,11 +44,13 @@ function initDelivery(){
  for(const a of paintings)if(a.price&&!a.reserved)piece.add(new Option(a.name+' · €'+a.price,a.url))
  for(const c of Object.keys(zones).sort())place.add(new Option(c,c))
  place.add(new Option('Other destination','Other'))
+ const showOffer=()=>{el('#usNotice').hidden=place.value!=='United States'}
+ place.onchange=showOffer
  el('.close').onclick=()=>dlg.close()
  window.openShipping=()=>{
   piece.value=currentArt?.price?currentArt.url:''
   results.replaceChildren()
-  dlg.showModal();dlg.scrollTop=0
+  showOffer();dlg.showModal();dlg.scrollTop=0
   ;(piece.value?place:piece).focus()
  }
  function refresh(){
@@ -56,7 +59,7 @@ function initDelivery(){
  }
  el('form').oninput=e=>{
   results.replaceChildren()
-  if(e.target===place)code.value=''
+  if(e.target===place){code.value='';showOffer()}
   if(e.target!==piece){quotes.clear();refresh()}
  }
  el('form').onsubmit=e=>{
@@ -71,7 +74,6 @@ function initDelivery(){
   const lines=estimate(art,country)
   const add=(tag,text,parent=results)=>{const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
   add('strong',art.name+' · €'+art.price)
-  if(country==='United States')add('small','I can’t offer Slovenská pošta for US purchases. Its published US service covers printed documents and eligible gifts only.')
   if(!lines.length)add('p','I’ll check insured delivery for your country. Please include the destination in your email.')
   const plan=art===currentArt && document.querySelector('#panel:not([hidden]) #estimateMonths')
   if(plan){
@@ -88,7 +90,7 @@ function initDelivery(){
   }
   for(const item of lines){
    const label=add('label','')
-   const radio=add('input','',label);radio.type='radio';radio.name='carrier';radio.checked=lines.length===1
+   const radio=add('input','',label);radio.type='radio';radio.name='carrier';radio.checked=lines.length===1||(country==='United States'&&item===lines[0])
    label.append(item.name+' · €'+item.amount.toFixed(2))
    add('small',item.note,label)
   }

@@ -10,6 +10,8 @@ const fedWorld={"1":[183.12,210.19,215.5,217.91,234.32,204.38,219.94,210.19],"2"
 fedEU[10.5]=fedEU[10].map((v,i)=>v+[6.91,7.60,8.61,8.86,12.93,8.36][i])
 fedWorld[10.5]=fedWorld[10].map((v,i)=>v+[10.99,14.11,15.54,16.56,18.36,13.03,18.34,13.42][i])
 const fedZones=['Austria|Czechia|Hungary|Poland','Belgium|France|Germany|Italy|Luxembourg|Netherlands|Spain','Bulgaria|Croatia|Denmark|Estonia|Finland|Greece|Ireland|Latvia|Lithuania|Portugal|Romania|Slovenia|Sweden','Norway|Switzerland|Ukraine','Cyprus|Iceland|Malta','United Kingdom','Canada|United States','South Korea','India|United Arab Emirates','','','China','Australia|New Zealand','Japan|Singapore']
+// Published Slovakia export rates, 4 January 2027, IE zone A/H, own packaging.
+const usEconomy=[0,126.96,139.72,152.48,165.24,178,190.76,203.52,216.28,229.04,241.8,247.83,253.86,259.89,265.92,271.95,277.98,284.01,290.04,296.07,302.10,307.57]
 function estimate(art,country){
  if(!Object.hasOwn(zones,country)||!art?.price)return []
  const zone=zones[country], [a,b]=art.size
@@ -26,6 +28,7 @@ function estimate(art,country){
  const i=fedZones.findIndex(group=>group.split('|').includes(country))
  const kg=Math.ceil(2*Math.max(mass,l*w*h/5000))/2
  const rate=i<6?fedEU[kg]?.[i]:fedWorld[kg]?.[i-6]
- if(rate)choices.push({name:'FedEx International Priority',amount:rate,note:'Base rate from 4 Jan 2027. Typically 1–3 working days where available. Insurance, fuel and other surcharges extra.'})
+ if(country==='United States'&&usEconomy[kg*2])choices.push({name:'FedEx International Economy',amount:usEconomy[kg*2],note:'Base rate from 4 Jan 2027. Insurance, fuel and other surcharges extra. Typically 2–5 working days, depending on postal codes.'})
+ if(rate)choices.push({name:'FedEx International Priority',amount:rate,note:'Base rate from 4 Jan 2027. Typically '+(country==='United States'?'2–3':'1–3')+' working days where available. Insurance, fuel and other surcharges extra.'})
  return choices
 }
