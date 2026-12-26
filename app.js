@@ -5,9 +5,9 @@ function travel(){const opts=routes.filter(u=>!location.pathname.endsWith('/'+u)
 function jump(id){let e=document.getElementById(id);e.tabIndex=-1;e.focus({preventScroll:true});e.scrollIntoView({block:'start'})}
 function backArt(){$('.art').focus({preventScroll:true});scrollTo(0,0)}
 function openBox(label,content){$('#cap').textContent=label;$('#inside').innerHTML=content;$('#box').className='full';$('#box').showModal()}
-function view(){openBox(title,'<img alt="Full painting" src="'+pics[0]+'">')}
-function zoom(i){const d=document.getElementById('n'+i);openBox(d.querySelector('summary').textContent,'<div role="img" aria-label="Painting detail" class=zoom style="'+d.querySelector('.crop').getAttribute('style')+'"></div>')}
-function detail(btn){openBox(btn.dataset.title,'<div class=zoom style="'+btn.firstElementChild.getAttribute('style')+';background-size:275%"></div>')}
+function view(){inspectPainting(title,pics[0])}
+function zoom(i){const d=document.getElementById("n"+i);inspectPainting(d.querySelector("summary").textContent,pics[0],d.querySelector(".crop"))}
+function detail(btn){inspectPainting(btn.dataset.title,pics[0],btn.firstElementChild)}
 $('#box').onclick=e=>{let b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.currentTarget.close()}
 function closePanel(){$('#panel').hidden=true;backArt()}
 function panelOpen(k){
@@ -21,7 +21,7 @@ function panelOpen(k){
  const buy=go('buy','Buy')
  const question=go('question','Ask Tania')
  const options={
- buy:['Buy · '+title,'Choose your preferred format',go('original','Original · €'+price)+go('print','Print on request')+ship],
+ buy:['Buy · '+title,'Choose a format. You’ll review an email request before sending. No payment is taken here.',go('original','Original · €'+price)+go('print','Print on request')+ship],
  original:['Original · €'+price,'Delivery is calculated separately. You can also reserve the original or arrange monthly payments.',`<button class="solid" onclick="reviewRequest(currentArt,'Buy original')">Review order</button>`+ship+pay],
  print:['Print enquiry','Tania will check whether a print is possible for this painting and confirm sizes and prices with you.',link('Print enquiry')],
  options:['Choose what suits you','A reservation holds the painting for an agreed time. Instalments spread the price over several months.',pay+buy],
