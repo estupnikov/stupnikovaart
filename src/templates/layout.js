@@ -1,4 +1,4 @@
-import { email, siteUrl } from "../config.js";
+import { email, siteUrl, productionUrl } from "../config.js";
 
 export function escape(text) {
   return text
@@ -38,7 +38,9 @@ function footer(slug) {
 <div class="studioFoot"><span>© Tania Stupnikova · Košice</span><a href="mailto:${email}">${email}</a>${instagram}<a href="contact.html">Contact</a></div>`;
 }
 
-export function layout(page, body, asset) {
+export function layout(page, body, asset, production = false) {
+  const base = production ? productionUrl : siteUrl;
+  const url = base + (page.slug === "index" ? "" : page.slug + ".html");
   const title = escape(page.title) + " · Tania Stupnikova";
   const description = escape(page.description);
   const styles = ["site", "visits"];
@@ -50,7 +52,7 @@ export function layout(page, body, asset) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="${production ? "max-image-preview:large" : "noindex"}">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="icon" href="assets/icons/ts.svg">
@@ -59,11 +61,11 @@ ${styles.map((name) => `<link rel="stylesheet" href="${asset("assets/css/" + nam
 <meta property="og:title" content="${title}">
 <meta property="og:type" content="website">
 <meta property="og:description" content="${description}">
-<meta property="og:url" content="${siteUrl}${page.slug === "index" ? "" : page.slug + ".html"}">
-<meta property="og:image" content="${siteUrl}${page.image}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${base}${page.image}">
 <meta property="og:image:width" content="${page.width}">
 <meta property="og:image:height" content="${page.height}">
-<meta property="og:image:alt" content="${escape(page.alt)}">
+<meta property="og:image:alt" content="${escape(page.alt)}">${production ? `\n<link rel="canonical" href="${url}">` : ""}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>

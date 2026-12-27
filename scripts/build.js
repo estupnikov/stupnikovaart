@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { layout } from "../src/templates/layout.js";
 import { renderPage } from "../src/templates/cards.js";
 import { painting, paintingMeta } from "../src/templates/painting.js";
+import { publish } from "./hostinger.js";
 
 const check = process.argv.includes("--check");
 const read = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
@@ -13,6 +14,7 @@ const records = json("paintings");
 const wall = json("wall");
 const catalog = new Map(records.map((a) => [a.slug, a]));
 const output = new Map();
+const production = new Map();
 
 if (
   catalog.size !== records.length ||
@@ -61,19 +63,24 @@ function asset(file) {
   return versions.get(file);
 }
 
+function addPage(meta, body) {
+  const file = meta.slug + ".html";
+  if (!/^[a-z0-9-]+\.html$/.test(file) || ["404.html", "artwork.html"].includes(file))
+    throw new Error("Invalid page name " + file);
+  output.set(file, layout(meta, body, asset));
+  production.set(file, layout(meta, body, asset, true));
+}
+
 for (const [slug, meta] of Object.entries(pages)) {
   const source = read(`src/content/pages/${slug}.html`).trim();
   const body = renderPage(source, slug, catalog, wall);
   if (body.includes("{{")) throw new Error("Unresolved placeholder in " + slug);
-  output.set(
-    slug + ".html",
-    layout({ ...meta, slug, section: meta.exhibition ? "exhibitions" : slug }, body, asset),
-  );
+  addPage({ ...meta, slug, section: meta.exhibition ? "exhibitions" : slug }, body);
 }
 for (const art of records) {
   const content = json("stories/" + art.slug);
   const body = painting(art, content, catalog);
-  output.set(art.slug + ".html", layout(paintingMeta(art), body, asset));
+  addPage(paintingMeta(art), body);
 }
 
 for (const [file, text] of output) {
@@ -83,4 +90,5 @@ for (const [file, text] of output) {
     process.exitCode = 1;
   } else writeFileSync(file, text);
 }
-console.log((check ? "Checked " : "Built ") + (output.size - 1) + " pages and assets/site.js");
+publish(production, output.get("assets/site.js"), check);
+console.log((check ? "Checked " : "Built ") + production.size + " pages for preview and Hostinger");

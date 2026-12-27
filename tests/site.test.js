@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { siteUrl } from "../src/config.js";
+import { join, dirname, relative, resolve } from "node:path";
+import { siteUrl, productionUrl } from "../src/config.js";
 import { renderPage, card } from "../src/templates/cards.js";
 import { painting } from "../src/templates/painting.js";
 
@@ -23,21 +23,22 @@ test("Published pages match the current catalog and page list", () => {
   }
 });
 
-test("Local links, fragments, embeds and responsive image candidates resolve", () => {
+function checkLinks(root, origin, documents) {
   const errors = [];
   function check(from, url) {
-    if (url.startsWith(siteUrl)) url = url.slice(siteUrl.length) || "index.html";
-    if (/^(?:https?:|mailto:|tel:|\/stupnikovaart\/$)/.test(url)) return;
+    if (url.startsWith(origin)) url = url.slice(origin.length) || "index.html";
+    if (/^(?:https?:|mailto:|tel:)/.test(url) || url === new URL(origin).pathname) return;
     const [path, id] = url.split("#");
-    const target = path ? join(dirname(from), path.split("?")[0]) : from;
+    const target = path ? resolve(dirname(from), path.split("?")[0]) : from;
     if (
-      !existsSync(target) ||
+      relative(root, target).startsWith("..") || !existsSync(target) ||
       (id && target.endsWith(".html") && !read(target).includes('id="' + id + '"'))
     )
       errors.push(from + " → " + url);
   }
-  const styles = readdirSync("assets/css").map((file) => "assets/css/" + file);
-  for (const file of [...pages, ...styles, "legacy/styles.css"]) {
+  const styles = readdirSync(join(root, "assets/css")).map((file) => "assets/css/" + file);
+  for (const name of [...documents, ...styles]) {
+    const file = join(root, name);
     const text = read(file);
     for (const [, url] of text.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) check(file, url);
     for (const [, url] of text.matchAll(/url\(["']?([^)"']+)["']?\)/g)) check(file, url);
@@ -48,6 +49,41 @@ test("Local links, fragments, embeds and responsive image candidates resolve", (
       check(file, url);
   }
   assert.deepEqual(errors, []);
+}
+
+test("Local links, fragments, embeds and responsive image candidates resolve", () => {
+  checkLinks(".", siteUrl, [...pages, "legacy/styles.css"]);
+});
+
+test("The Hostinger directory is self-contained and only includes public routes", () => {
+  const routes = [...catalog.keys(), ...Object.keys(content("pages"))].map((slug) => slug + ".html");
+  const published = [...routes, "404.html"];
+  assert.deepEqual(readdirSync("public").sort(), [
+    ...published, "assets", "Tania-Stupnikova-Statement-CV.pdf", ".htaccess", "sitemap.xml", "robots.txt",
+  ].sort());
+  checkLinks("public", productionUrl, published);
+  const missing = read("public/404.html");
+  assert.ok(missing.includes('<base href="/"'));
+  assert.ok(missing.includes('content="noindex"'));
+  assert.match(read("public/.htaccess"), /^ErrorDocument 404 \/404\.html$/m);
+});
+
+test("Production metadata and sitemap agree while GitHub Pages stays noindex", () => {
+  const urls = [];
+  for (const file of pages.filter((name) => !["404.html", "artwork.html"].includes(name))) {
+    const url = productionUrl + (file === "index.html" ? "" : file);
+    urls.push(url);
+    const html = read("public/" + file);
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '">'), file);
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), file);
+    assert.ok(html.includes('property="og:image" content="' + productionUrl), file);
+    assert.ok(!html.includes(siteUrl) && !html.includes("noindex"), file);
+    assert.ok(read(file).includes('content="noindex"'), file);
+  }
+  const sitemap = read("public/sitemap.xml");
+  const listed = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
+  assert.deepEqual(listed.sort(), urls.sort());
+  assert.ok(read("public/robots.txt").includes("Sitemap: " + productionUrl + "sitemap.xml"));
 });
 
 test("Wall order and availability follow the catalog", () => {
