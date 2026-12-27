@@ -11,17 +11,16 @@ for(const art of paintings.filter(a=>a.reserved)){
 }
 if(currentArt?.reserved){
  document.querySelector('.layout .price').textContent='Reserved · €'+currentArt.price
- document.querySelectorAll('.layout .handbuy, .layout .ship, .layout .hint').forEach(el=>el.remove())
+ document.querySelectorAll('.layout .handbuy, .layout .ship, .layout .orderHelp, .layout .hint').forEach(el=>el.remove())
 }
 const quotes=new Map()
 const usDiscount=20
 function orderText(art,action,months,quote){
  const buy=action==='Buy original'
- const lines=buy?[]:['Hi Tania,','',action+' — '+art.name]
+ const lines=buy||action==='Reservation request'?[]:['Hi Tania,','',action+' — '+art.name]
  if(action==='Print enquiry')lines.push('Can I buy a print? What sizes and prices are available?')
  else if(action!=='Question'){
-  if(!buy)lines.push('Original · €'+art.price)
-  if(action==='Reservation request')lines.push('I’d like to reserve this painting.')
+  if(!buy&&action!=='Reservation request')lines.push('Original · €'+art.price)
   if(action==='Instalment plan')lines.push(months+' monthly payments of about €'+(art.price/months).toFixed(2)+' before shipping and any discount.')
   if(quote?.country){
    lines.push([quote.country,quote.zip].filter(Boolean).join(' '))
@@ -31,7 +30,6 @@ function orderText(art,action,months,quote){
    if(buy&&quote.carrier)lines.push(quote.carrier+' · estimated shipping €'+quote.amount.toFixed(2))
   }
   if(action==='Instalment plan')lines.push('We’ll agree on shipping after my last payment.')
-  else if(!buy)lines.push('Please confirm the details before I pay.')
  }
  return lines.join('\r\n')
 }
@@ -145,19 +143,24 @@ function reviewRequest(art,action,months){
  const el=s=>dlg.querySelector(s),place=el('select'),other=el('input'),note=el('textarea')
  el('#requestTitle').textContent=question?'Ask me about this painting':print?'Ask about a print':buy?'Buy the original':hold?'Reserve this painting':'Pay monthly'
  el('strong').textContent=art.name+(original?' · €'+art.price:'')
- el('.requestInfo').textContent=question?'I’ll reply by email.':print?'I’ll check if a print is possible.':buy?'I’ll confirm the price and shipping by email before you pay. Import charges are separate.':'I’ll confirm the details by email. No payment here.'
+ el('.requestInfo').textContent=question?'I’ll reply by email.':print?'I’ll check if a print is possible.':hold?'I can hold this painting for up to one month for free. I’ll confirm your reservation by email.':buy?'I’ll confirm the price and shipping by email before you pay. Import charges are separate.':'I’ll confirm the details by email. No payment here.'
  el('span').textContent=question?'Your question':hold?'Until what date?':'Your message (optional)'
  if(buy){
   el('span').textContent='Your message (you can change it)'
   note.rows=6
-  note.value='Hi Tania,\n\nI’d like to buy “'+art.name+'”. Is it still available? How much would shipping cost?\n\nThank you!'
+  note.value='Hi Tania,\n\nI’d like to buy “'+art.name+'”. Is it still available?\n\nThank you!'
   note.parentElement.after(el('.preview'))
  }
- el('.destination').hidden=!original
+ if(hold){
+  note.rows=1
+  note.placeholder='e.g. 15 January'
+  el('.preview').before(note.parentElement)
+ }
+ el('.destination').hidden=!original||hold
  if(original){
   for(const c of Object.keys(zones).sort())place.add(new Option(c,c))
   place.add(new Option('Other destination','Other'))
-  if(saved){
+  if(saved&&!hold){
    place.value=Object.hasOwn(zones,saved.country)?saved.country:'Other'
    if(place.value==='Other')other.value=saved.country
   }
@@ -165,13 +168,15 @@ function reviewRequest(art,action,months){
  const update=()=>{
   el('.custom').hidden=place.value!=='Other'
   const country=place.value==='Other'?other.value.trim():place.value
-  const quote=country===saved?.country?saved:{country}
+  const quote=hold?saved:country===saved?.country?saved:{country}
   const body=orderText(art,action,months,quote)
   el('.preview').hidden=buy&&!body
   el('.preview').textContent=buy&&body?'Added to your email:\n'+body:body
-  const message=buy
+  const reservation='Hi Tania,\r\n\r\nCould you please reserve “'+art.name+'” for me until '+(note.value.trim()||'…')+'?\r\n\r\nThank you!'+(body?'\r\n\r\n'+body:'')
+  if(hold)el('.preview').textContent=reservation
+  const message=hold?reservation:buy
    ? note.value.replace(/\r?\n/g,'\r\n')+(body?'\r\n\r\n'+body:'')
-   : body+'\r\n\r\n'+(hold?'Please hold until: ':'')+note.value
+   : body+'\r\n\r\n'+note.value
   const link=el('a')
   link.href='mailto:stupnikova.art@gmail.com?subject='+encodeURIComponent(action+' — '+art.name)+'&body='+encodeURIComponent(message)
   const status=el('[role=status]')

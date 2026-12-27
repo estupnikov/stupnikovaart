@@ -117,3 +117,14 @@ article .link:focus-visible,article .stamp:focus-visible,.helper :focus-visible{
 .request .helpLinks>*{min-height:44px}
 .request textarea{min-height:8em}
 .request .requestInfo{font-size:16px;line-height:1.45}
+
+article .price{flex-wrap:wrap;gap:8px 12px}
+.orderButtons{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.orderButtons button{box-sizing:border-box;font:17px Book;padding:10px 14px;min-height:44px}
+.orderButtons .reserveBtn{border:1px solid #624b36;background:transparent;color:var(--ink)}
+.orderButtons button:focus-visible{outline:2px solid #55320d;outline-offset:3px}
+@media(max-width:440px){
+ article .price{font-size:clamp(24px,7vw,29px)}
+ .orderButtons button{font-size:16px;padding:8px 11px}
+}
+.request textarea[rows="1"]{min-height:44px;resize:vertical}
