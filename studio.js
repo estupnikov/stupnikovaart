@@ -16,10 +16,11 @@ if(currentArt?.reserved){
 const quotes=new Map()
 const usDiscount=20
 function orderText(art,action,months,quote){
- const lines=['Hi Tania,','',action+' — '+art.name]
+ const buy=action==='Buy original'
+ const lines=buy?[]:['Hi Tania,','',action+' — '+art.name]
  if(action==='Print enquiry')lines.push('Can I buy a print? What sizes and prices are available?')
  else if(action!=='Question'){
-  lines.push('Original · €'+art.price)
+  if(!buy)lines.push('Original · €'+art.price)
   if(action==='Reservation request')lines.push('I’d like to reserve this painting.')
   if(action==='Instalment plan')lines.push(months+' monthly payments of about €'+(art.price/months).toFixed(2)+' before shipping and any discount.')
   if(quote?.country){
@@ -27,10 +28,10 @@ function orderText(art,action,months,quote){
    if(quote.country==='United States'){
     lines.push(action==='Buy original'?'Please confirm the '+usDiscount+'% US discount on the painting.':'Does the '+usDiscount+'% US discount apply to this request?')
    }
-   if(action==='Buy original')lines.push(quote.carrier?quote.carrier+' · estimated shipping €'+quote.amount.toFixed(2):'Please check shipping options for me.')
+   if(buy&&quote.carrier)lines.push(quote.carrier+' · estimated shipping €'+quote.amount.toFixed(2))
   }
   if(action==='Instalment plan')lines.push('We’ll agree on shipping after my last payment.')
-  else lines.push('Please confirm the details before I pay.')
+  else if(!buy)lines.push('Please confirm the details before I pay.')
  }
  return lines.join('\r\n')
 }
@@ -144,8 +145,14 @@ function reviewRequest(art,action,months){
  const el=s=>dlg.querySelector(s),place=el('select'),other=el('input'),note=el('textarea')
  el('#requestTitle').textContent=question?'Ask me about this painting':print?'Ask about a print':buy?'Buy the original':hold?'Reserve this painting':'Pay monthly'
  el('strong').textContent=art.name+(original?' · €'+art.price:'')
- el('.requestInfo').textContent=question?'I’ll reply by email.':print?'I’ll check if a print is possible.':buy?'I’ll email you the price, shipping cost and how to pay. No payment here. Import charges are separate.':'I’ll confirm the details by email. No payment here.'
+ el('.requestInfo').textContent=question?'I’ll reply by email.':print?'I’ll check if a print is possible.':buy?'I’ll confirm the price and shipping by email before you pay. Import charges are separate.':'I’ll confirm the details by email. No payment here.'
  el('span').textContent=question?'Your question':hold?'Until what date?':'Your message (optional)'
+ if(buy){
+  el('span').textContent='Your message (you can change it)'
+  note.rows=6
+  note.value='Hi Tania,\n\nI’d like to buy “'+art.name+'”. Is it still available? How much would shipping cost?\n\nThank you!'
+  note.parentElement.after(el('.preview'))
+ }
  el('.destination').hidden=!original
  if(original){
   for(const c of Object.keys(zones).sort())place.add(new Option(c,c))
@@ -160,14 +167,18 @@ function reviewRequest(art,action,months){
   const country=place.value==='Other'?other.value.trim():place.value
   const quote=country===saved?.country?saved:{country}
   const body=orderText(art,action,months,quote)
-  el('.preview').textContent=body
-  const message=body+'\r\n\r\n'+(hold?'Please hold until: ':'')+note.value
+  el('.preview').hidden=buy&&!body
+  el('.preview').textContent=buy&&body?'Added to your email:\n'+body:body
+  const message=buy
+   ? note.value.replace(/\r?\n/g,'\r\n')+(body?'\r\n\r\n'+body:'')
+   : body+'\r\n\r\n'+(hold?'Please hold until: ':'')+note.value
   const link=el('a')
   link.href='mailto:stupnikova.art@gmail.com?subject='+encodeURIComponent(action+' — '+art.name)+'&body='+encodeURIComponent(message)
   const status=el('[role=status]')
   status.textContent=''
   const valid=()=>{
    if(place.value==='Other'&&!country){status.textContent='Please enter your country.';other.focus();return false}
+   if(buy&&!note.value.trim()){status.textContent='Please write a message.';note.focus();return false}
    if((hold||question)&&!note.value.trim()){status.textContent=hold?'Please enter a date.':'Please enter your question.';note.focus();return false}
    return true
   }
