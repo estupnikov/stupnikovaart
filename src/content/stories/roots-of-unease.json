@@ -1,0 +1,45 @@
+{
+  "story": [
+    "I’ve painted very few pictures for the holidays. Here you are.",
+    "I’d put the axe down first, if I were you."
+  ],
+  "notes": [
+    {
+      "label": "A day off?",
+      "title": "Something small and easy, I thought",
+      "paragraphs": [
+        "I’d been working on a big painting for long enough to be thoroughly sick of the sight of it. I wanted snow, a little tree and the pleasure of starting something I could actually finish while I was still in the mood.",
+        "For once, that’s exactly what happened. I had a lovely time. I’m particularly fond of the way the little darling is picking its way through the snow."
+      ]
+    },
+    {
+      "label": "Going home?",
+      "title": "The tree has a few questions",
+      "paragraphs": [
+        "You go into the forest, look everybody up and down, choose the prettiest one and take it home. Then you stand it in a corner, hang shiny things all over it and invite the family round to admire it.",
+        "Now imagine the forest coming into town one evening to choose someone for the holidays.",
+        "Oh, hold still. It’s only trying to see whether you’ll fit under the ceiling."
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The star",
+      "position": "68% 15%"
+    },
+    {
+      "title": "The roots",
+      "position": "62% 76%"
+    },
+    {
+      "title": "The forest",
+      "position": "12% 33%"
+    }
+  ],
+  "related": [
+    "uprooted",
+    "the-land-of-the-free",
+    "not-today",
+    "shit-happens"
+  ]
+}

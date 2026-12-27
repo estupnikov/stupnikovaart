@@ -1,0 +1,68 @@
+{
+  "story": [
+    "Sure, you can hope for the best. Good luck with that thankless hobby. I've never hoped — and the world hasn't let me down once. All the shit I prepare for, traditionally, happens.",
+    "So yes, the helmet is a metaphor. Maybe. But good luck sneaking up on me."
+  ],
+  "notes": [
+    {
+      "label": "The ducks",
+      "title": "The ducks",
+      "paragraphs": [
+        "I suppose if you spend six months working on a painting, you’d like to think that what finally saved it was something you learnt in those six months. Composition, say. Or a better understanding of how light behaves in water.",
+        "It was the ducks.",
+        "There are two of them, by the way. I mention this because if you’ve only spotted one, you’re giving it rather more credit than it deserves."
+      ],
+      "zoom": "390%",
+      "position": "0% 40%",
+      "className": "ducks"
+    },
+    {
+      "label": "Your face?",
+      "title": "Your face?",
+      "paragraphs": [
+        "There used to be a head in there. I painted it badly, in the wrong place. Then, just to make absolutely sure, I painted it badly a second time.",
+        "I kept thinking I had to get the face right. It took me a ridiculous amount of time to ask myself whose face it was supposed to be.",
+        "Well, yours.",
+        "And I have no idea what you look like. So you’ll have to make do with the helmet."
+      ],
+      "zoom": "195%",
+      "position": "52% 47%",
+      "className": "face"
+    },
+    {
+      "label": "Those tiles",
+      "title": "Those tiles",
+      "paragraphs": [
+        "I was trying to work out how to paint that feeling you sometimes get in a perfectly ordinary place. You recognise the tiles. You know what sort of room this is. You could probably find the light switch in the dark.",
+        "So why are you suddenly wondering how to get out?",
+        "I was quite pleased with the tiles. Which, under the circumstances, was another inconvenience."
+      ],
+      "zoom": "210%",
+      "position": "72% 0%",
+      "className": "tiles"
+    },
+    {
+      "label": "Six months later…",
+      "title": "Six months later…",
+      "paragraphs": [
+        "For a while, when a painting went wrong, I’d paint over it. I was getting quite efficient at it. And this one would have gone the same way, except that I’d painted some water I really, really liked.",
+        "I couldn’t work out how to save the painting. I couldn’t bring myself to lose the water. So I kept going back to it.",
+        "Over six months later I had a painting I wanted to keep. I think that’s why I’m so fond of it. I’d almost forgotten I could do that."
+      ],
+      "zoom": "215%",
+      "position": "35% 93%",
+      "className": "water"
+    }
+  ],
+  "details": [],
+  "related": [
+    "the-heart-in-tiny-paws",
+    "not-today",
+    "rhythm-2-0",
+    "lessons-of-happiness"
+  ],
+  "intro": {
+    "heading": "Before you ask about the helmet…",
+    "text": "I spent over six months on this painting. The ducks deserve some of the credit."
+  }
+}

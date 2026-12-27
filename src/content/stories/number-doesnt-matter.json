@@ -1,0 +1,46 @@
+{
+  "story": [
+    "I love <i>Squid Game</i>. The first season especially.",
+    "You can spend quite a while trying to work out which player will survive. Give it long enough, though, and we’re all going to die.",
+    "That settled the title."
+  ],
+  "notes": [
+    {
+      "label": "The glass",
+      "title": "My favourite part of a window",
+      "paragraphs": [
+        "I love painting those flat streaks of light on glass. You spend all that time getting things to sit at different distances from one another, then you put a couple of thoroughly flat marks across the lot and suddenly there’s a window.",
+        "I enjoyed it so much I did it again on <a class=\"link\" href=\"shit-happens.html\">a diving helmet</a>. You can have a look through that one, too."
+      ]
+    },
+    {
+      "label": "All that pink",
+      "title": "A short holiday from blue and brown",
+      "paragraphs": [
+        "Left to my own devices, I’ll reach for a blue and a brown and start mixing. There are an unreasonable number of colours in there. I could quite happily spend the afternoon getting them out.",
+        "This time I wanted to see what would happen if I gave all that pink a great deal of room. I put a player in green in the middle of it.",
+        "Then I went back to the windows."
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The player",
+      "position": "37% 44%"
+    },
+    {
+      "title": "The floor",
+      "position": "50% 99%"
+    },
+    {
+      "title": "The windows",
+      "position": "79% 21%"
+    }
+  ],
+  "related": [
+    "lets-play",
+    "uprooted",
+    "rhythm-2-0",
+    "lessons-of-happiness"
+  ]
+}

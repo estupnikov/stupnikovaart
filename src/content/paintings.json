@@ -1,0 +1,176 @@
+[
+  {
+    "slug": "shit-happens",
+    "name": "Shit Happens",
+    "price": 720,
+    "status": "available",
+    "size": [
+      60,
+      60
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2026,
+    "kg": 3,
+    "image": 10,
+    "width": 1250,
+    "height": 1250,
+    "alt": "A brass diving helmet between two rubber ducks in a tiled room full of water",
+    "detailAlt": "Two rubber ducks and a brass diving helmet in a flooded tiled room"
+  },
+  {
+    "slug": "lets-play",
+    "name": "Let’s Play",
+    "price": 224,
+    "status": "available",
+    "size": [
+      40,
+      40
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2025,
+    "kg": 2,
+    "image": 12,
+    "width": 1480,
+    "height": 1480,
+    "alt": "A child in green among alphabet blocks in an almost empty room"
+  },
+  {
+    "slug": "uprooted",
+    "name": "Uprooted",
+    "price": 95,
+    "status": "available",
+    "size": [
+      20,
+      20
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2025,
+    "kg": 1,
+    "image": 15,
+    "width": 1250,
+    "height": 1250,
+    "alt": "A teddy bear with a suitcase on a lamplit bridge"
+  },
+  {
+    "slug": "the-land-of-the-free",
+    "name": "The Land of the Free?",
+    "price": 896,
+    "status": "available",
+    "size": [
+      80,
+      80
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2024,
+    "kg": 5,
+    "image": 5,
+    "width": 1479,
+    "height": 1480,
+    "alt": "An octopus reaching from dark tiles towards a bright square of water"
+  },
+  {
+    "slug": "lessons-of-happiness",
+    "name": "Lessons of Happiness",
+    "price": 720,
+    "status": "available",
+    "size": [
+      60,
+      60
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2024,
+    "kg": 3,
+    "image": 6,
+    "width": 1250,
+    "height": 1250,
+    "alt": "A wide-eyed black creature on a bench and a yellow smile on the floor"
+  },
+  {
+    "slug": "rhythm-2-0",
+    "name": "Rhythm 2.0",
+    "price": 1395,
+    "status": "available",
+    "size": [
+      80,
+      80
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2024,
+    "kg": 5,
+    "image": 13,
+    "width": 1480,
+    "height": 1480,
+    "alt": "A small robot on a gallery plinth surrounded by tools",
+    "archive": true
+  },
+  {
+    "slug": "roots-of-unease",
+    "name": "Roots of Unease",
+    "price": 144,
+    "status": "available",
+    "size": [
+      30,
+      30
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2025,
+    "kg": 1,
+    "image": 11,
+    "width": 1480,
+    "height": 1480,
+    "alt": "A Christmas tree with tentacle roots in the snow"
+  },
+  {
+    "slug": "number-doesnt-matter",
+    "name": "Number Doesn’t Matter",
+    "price": 126,
+    "status": "sold",
+    "size": [
+      30,
+      30
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2025,
+    "kg": 1,
+    "image": 16,
+    "width": 1480,
+    "height": 1480,
+    "alt": "A faceless figure in green on a train platform in a game of survival"
+  },
+  {
+    "slug": "the-heart-in-tiny-paws",
+    "name": "The Heart in Tiny Paws",
+    "price": 199,
+    "status": "available",
+    "size": [
+      30,
+      30
+    ],
+    "round": true,
+    "medium": "Acrylic on canvas",
+    "year": 2025,
+    "kg": 1,
+    "image": 9,
+    "width": 1208,
+    "height": 1250,
+    "alt": "A kitten holding a heart inside a rib cage on a round canvas"
+  },
+  {
+    "slug": "not-today",
+    "name": "Not today",
+    "price": 690,
+    "status": "available",
+    "size": [
+      40,
+      70
+    ],
+    "medium": "Acrylic on linen canvas",
+    "year": 2026,
+    "kg": 3,
+    "image": 14,
+    "width": 710,
+    "height": 1242,
+    "alt": "Death with a scythe at a boarded-up door on a sunny street",
+    "audio": "assets/media/not-today.mp3"
+  }
+]

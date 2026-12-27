@@ -1,0 +1,46 @@
+{
+  "story": [
+    "When you’re small and you knock something over, somebody sighs, bends down and puts it back.",
+    "I wonder how old you are the first time you knock something over and, after waiting a perfectly reasonable amount of time, realise that everybody is waiting for you."
+  ],
+  "notes": [
+    {
+      "label": "Your turn?",
+      "title": "I had a perfectly sensible plan",
+      "paragraphs": [
+        "I was watching the third season of <i>Squid Game</i> and thought I’d paint something people might want to buy. There you are. Sometimes that’s the entire grand artistic concept.",
+        "I painted two pictures. This is the second.",
+        "Somewhere along the way I put a small child in a bedroom, turned her back to us and left us standing in the doorway. Now I keep wondering how long we’ve been standing there and whether she knows we’re here."
+      ]
+    },
+    {
+      "label": "The blocks",
+      "title": "Who put the last block there?",
+      "paragraphs": [
+        "Imagine you’ve just stepped into this room. You can see the back of the child’s head. She can see the window. Now look down at the floor.",
+        "Which way round are the letters?",
+        "I think I’d be perfectly happy to play if I could be quite sure who was inviting whom."
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The blocks",
+      "position": "40% 93%"
+    },
+    {
+      "title": "The window",
+      "position": "55% 29%"
+    },
+    {
+      "title": "The child",
+      "position": "83% 55%"
+    }
+  ],
+  "related": [
+    "number-doesnt-matter",
+    "lessons-of-happiness",
+    "the-heart-in-tiny-paws",
+    "rhythm-2-0"
+  ]
+}

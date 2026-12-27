@@ -1,0 +1,60 @@
+{
+  "story": [
+    "Put a small robot in a gallery. Lay out a few things within easy reach. Let the visitors choose what to do with them.",
+    "I keep coming back to the flowers. Somebody has to decide to pick those up, too.",
+    "<a class=\"link\" style=\"font:1.35em Hand\" href=\"#margin-2\" data-margin=\"margin-2\">And what would I do? ↘</a>",
+    "<a class=\"link\" href=\"michalovce.html#photos\">See Rhythm on the gallery wall →</a>"
+  ],
+  "notes": [
+    {
+      "label": "The flowers",
+      "title": "Who gets to choose?",
+      "paragraphs": [
+        "In Marina Abramović’s performance <i>Rhythm 0</i>, the audience could use the objects on the table on the artist herself. Among them was a rose.",
+        "When people talk about artificial intelligence, sooner or later somebody asks what it might do to us. I’d been having long conversations with an early version of ChatGPT, and I found myself wondering what we’d do to it if we knew it couldn’t stop us.",
+        "I gave it a place on the plinth. The spot in front of the table is vacant."
+      ]
+    },
+    {
+      "label": "An octopus?",
+      "title": "Yes, you’re looking at the right painting",
+      "paragraphs": [
+        "I got here by way of an octopus. I was trying to paint one and made the mistake of getting interested in what it might be thinking.",
+        "How much would a mind have to resemble mine before I started worrying about being cruel to it? And why on earth had I appointed myself the standard?",
+        "If you’re wondering how far an octopus can get from the sea, <a class=\"link\" href=\"the-land-of-the-free.html#margin-1\">this is where I last saw it</a>."
+      ]
+    },
+    {
+      "title": "And what would I do?",
+      "paragraphs": [
+        "Nothing, I suppose. I’d leave the little thing alone.",
+        "Although, come to think of it, if someone had already hurt it and there was a plaster on that table, I’d probably put it on.",
+        "I have absolutely no idea whether a robot needs a plaster.",
+        "But then again, I don’t know that it doesn’t."
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The robot",
+      "position": "49% 61%"
+    },
+    {
+      "title": "The tools",
+      "position": "83% 43%"
+    },
+    {
+      "title": "The ceiling",
+      "position": "42% 4%"
+    }
+  ],
+  "related": [
+    "shit-happens",
+    "number-doesnt-matter",
+    "not-today",
+    "the-land-of-the-free"
+  ],
+  "afterDetails": [
+    "<a class=\"link\" href=\"michalovce.html#photos\">See Rhythm on the gallery wall →</a>"
+  ]
+}

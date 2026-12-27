@@ -1,0 +1,102 @@
+{
+  "about": {
+    "title": "About",
+    "description": "Meet Tania Stupnikova, a painter in Košice, Slovakia, and see the creatures that turn up in her acrylic paintings.",
+    "archive": true,
+    "image": "assets/studio/portrait.webp",
+    "width": 975,
+    "height": 1300,
+    "alt": "About · Tania Stupnikova"
+  },
+  "available": {
+    "title": "Available now",
+    "description": "Find an original painting for your wall. See prices in euros, canvas sizes and close-ups of available paintings by Tania Stupnikova.",
+    "image": "assets/paintings/10.webp",
+    "width": 1250,
+    "height": 1250,
+    "alt": "A brass diving helmet between two rubber ducks in a tiled room full of water"
+  },
+  "collecting": {
+    "title": "Collecting",
+    "description": "How to buy an original painting from Tania Stupnikova, ask about delivery, reserve a canvas or arrange instalments over up to a year.",
+    "archive": true,
+    "image": "assets/paintings/9.webp",
+    "width": 1208,
+    "height": 1250,
+    "alt": "A kitten holding a heart inside a rib cage on a round canvas"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Email Tania Stupnikova about a painting, a print, shipping to your address or an exhibition.",
+    "archive": true,
+    "image": "assets/paintings/15.webp",
+    "width": 1250,
+    "height": 1250,
+    "alt": "A teddy bear with a suitcase on a lamplit bridge"
+  },
+  "exhibitions": {
+    "title": "Exhibitions",
+    "description": "See paintings by Tania Stupnikova on the gallery walls, including Details of What Never Happened in Michalovce.",
+    "archive": true,
+    "image": "assets/exhibitions/mi-hall.webp",
+    "width": 800,
+    "height": 1422,
+    "alt": "The gallery in Michalovce"
+  },
+  "index": {
+    "title": "Original surreal paintings",
+    "description": "Explore original surreal paintings by Tania Stupnikova. Start with two rubber ducks, a brass diving helmet and the painting that took six months to save.",
+    "image": "assets/paintings/10.webp",
+    "width": 1250,
+    "height": 1250,
+    "alt": "A brass diving helmet between two rubber ducks in a tiled room full of water"
+  },
+  "magic-realms": {
+    "title": "Magic Realms",
+    "description": "Magic Realms · October 2023 · UNICEF Slovakia & IOM, Košice",
+    "archive": true,
+    "exhibition": true,
+    "image": "assets/exhibitions/magic-shelter.webp",
+    "width": 600,
+    "height": 1066,
+    "alt": "A green creature sheltering a child on a canvas against the wall"
+  },
+  "michalovce": {
+    "title": "Details of What Never Happened",
+    "description": "Details of What Never Happened · 6–24 October 2025 · Zemplínske kultúrne centrum, Michalovce",
+    "archive": true,
+    "exhibition": true,
+    "image": "assets/exhibitions/mi-hall.webp",
+    "width": 800,
+    "height": 1422,
+    "alt": "Gallery with chandeliers and rows of chairs beneath the paintings"
+  },
+  "tabacka": {
+    "title": "World Refugee Day",
+    "description": "World Refugee Day · 23 June 2024 · Tabačka Kulturfabrik, Košice",
+    "archive": true,
+    "exhibition": true,
+    "image": "assets/exhibitions/gallery.webp",
+    "width": 1300,
+    "height": 650,
+    "alt": "Canvases on the exposed brick walls above small round tables"
+  },
+  "unchildlike-world": {
+    "title": "UnChildLike World",
+    "description": "UnChildLike World · 2024 · Ivan Kavaleridze Museum-Workshop, Kyiv",
+    "archive": true,
+    "exhibition": true,
+    "image": "assets/exhibitions/hall.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Visitors gathered at the opening in Kyiv"
+  },
+  "works": {
+    "title": "All paintings",
+    "description": "Browse paintings by Tania Stupnikova, from a kitten with a real heart to Death on a sunny doorstep. Open a painting for close-ups and studio notes.",
+    "image": "assets/paintings/10.webp",
+    "width": 1250,
+    "height": 1250,
+    "alt": "A brass diving helmet between two rubber ducks in a tiled room full of water"
+  }
+}
