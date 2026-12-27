@@ -1,6 +1,6 @@
 # Tania Stupnikova · paintings and exhibitions
 
-The [site](https://estupnikov.github.io/stupnikovaart/) is static. Open `index.html` directly to preview the checked-in pages. No server, database or browser framework is required. Existing page names, note anchors, the CV link and the GitHub Pages base path are preserved. Media files are now grouped under `assets/`, so old direct links to individual files may need updating.
+The [live site](https://stupnikova.art/) is static. The build creates two versions from the same sources. The repository root supports the [GitHub Pages preview](https://estupnikov.github.io/stupnikovaart/) and offline previews. The checked-in [public/](public/) directory contains the complete Hostinger site.
 
 ## Make a change
 
@@ -12,7 +12,7 @@ npm test
 git status --short
 ```
 
-Commit the edited sources **and** the regenerated root HTML and `assets/site.js`. GitHub Pages can continue serving the repository root with `.nojekyll`. No change to hosting is needed. The build uses esbuild to bundle browser modules into one classic script so previews also work from disk. Changing CSS or JavaScript updates the cache keys automatically.
+Commit the edited sources **and all regenerated files**, including `public/`, root HTML and `assets/site.js`. The build uses esbuild to bundle browser modules into one classic script. Changing CSS or JavaScript updates the cache keys automatically.
 
 | To change | Edit |
 | --- | --- |
@@ -25,6 +25,7 @@ Commit the edited sources **and** the regenerated root HTML and `assets/site.js`
 | Viewer, navigation, notes and exhibition interactions | [src/browser/](src/browser/) |
 | Shipping tables, estimates, instalments and email drafts | [src/browser/orders/](src/browser/orders/) |
 | Styles and media | [assets/](assets/) with styles in [assets/css/](assets/css/) |
+| Error page and Hostinger rules | [404.html](404.html) and [src/hostinger/.htaccess](src/hostinger/.htaccess) |
 
 ### Update availability
 
@@ -40,8 +41,10 @@ Set `status` to `available`, `reserved` or `sold`. Keep the actual price even af
 
 ### Verify and publish
 
-`npm test` checks local links, anchors, assets, availability, shipping, message formatting and whether generated files are current. It leaves files untouched. If a page is retired, remove its old root HTML explicitly and update referring links. The build never deletes pages.
+`npm test` checks links and assets in both versions, production metadata, the sitemap, availability, shipping, message formatting and generated file contents. It leaves files untouched. When retiring a page or asset, remove its obsolete files from the root and `public/` and update referring links. The build reports unexpected files under `public/` so you can review them before removal.
 
-The static `404.html` uses the project base path so nested missing URLs can load their assets. If the site moves, update that path along with `src/config.js`. The existing `noindex` metadata is retained.
+In Hostinger, select `estupnikov/stupnikovaart`, branch `main`, source directory `./public`, and destination `public_html`. Enable auto-deployment. Hostinger copies the committed files on each update to `main`. Run the build and tests before merging, including when working from Codex Cloud. The Hostinger integration does not need a server build or a scheduled task.
+
+The preview retains its project path and `noindex`. Production uses canonical and Open Graph links to `https://stupnikova.art/`, a root-relative 404 page, `robots.txt`, and a sitemap. The error page stays out of the index. To preview locally, serve `public/` as the web root.
 
 `artwork.html` is the older, unlinked prototype shell. [legacy/](legacy/) preserves its styling, earlier catalog, original images and historical review notes. Current painting pages use the slug-based URLs. The PDF stays at the root to preserve existing download links.

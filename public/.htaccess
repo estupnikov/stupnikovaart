@@ -1,0 +1,14 @@
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.stupnikova\.art$ [NC]
+RewriteRule ^ https://stupnikova.art%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://stupnikova.art%{REQUEST_URI} [R=301,L,NE]
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

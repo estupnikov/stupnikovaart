@@ -1,0 +1,69 @@
+.conversation {
+  max-width: 880px;
+  margin: 20px auto 44px;
+  font: 19px/1.48 Book;
+}
+.conversation h1 {
+  text-align: center;
+}
+.conversation > p,
+.talk {
+  max-width: 640px;
+  margin: 16px auto;
+}
+.conversation > a {
+  display: block;
+  width: fit-content;
+  margin: auto;
+}
+.cutout {
+  position: relative;
+  margin: 14px auto 0;
+}
+.cutout img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.cutout a {
+  position: absolute;
+  width: 27%;
+  height: 43%;
+  top: 3%;
+  left: 0;
+  border-radius: 20%;
+}
+.cutout a:nth-of-type(even) {
+  right: 0;
+  left: auto;
+  width: 30%;
+}
+.cutout a:nth-of-type(n + 3) {
+  top: 55%;
+}
+.cutout a:hover,
+.cutout a:focus-visible {
+  outline: 2px dashed #69472e;
+  outline-offset: -3px;
+}
+.talk details {
+  border-bottom: 1px solid #634a3444;
+  scroll-margin: 20px;
+}
+.talk summary {
+  font: 26px/1.25 Hand;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.talk p {
+  margin: 4px 0 16px;
+}
+@media (min-width: 660px) {
+  .talk details:not([open]) {
+    display: none;
+  }
+  .talk details:target {
+    display: block;
+  }
+}
