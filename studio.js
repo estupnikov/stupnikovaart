@@ -14,16 +14,25 @@ if(currentArt?.reserved){
  document.querySelectorAll('.layout .handbuy, .layout .ship, .layout .hint').forEach(el=>el.remove())
 }
 const quotes=new Map()
-function draftFor(art,action,months){
- const quote=quotes.get(art.url)
+const usDiscount=20
+function orderText(art,action,months,quote){
  const lines=['Hi Tania,','',action+' — '+art.name]
- if(!['Print enquiry','Question'].includes(action)){
+ if(action==='Print enquiry')lines.push('Can I buy a print? What sizes and prices are available?')
+ else if(action!=='Question'){
   lines.push('Original · €'+art.price)
-  if(months)lines.push(months+' monthly payments of about €'+(art.price/months).toFixed(2)+' before delivery')
-  if(action==='Reservation request')lines.push('Please hold until: ')
-  if(quote&&!months)lines.push(quote,'Please confirm insured delivery and timing before payment.')
+  if(action==='Reservation request')lines.push('I’d like to reserve this painting.')
+  if(action==='Instalment plan')lines.push(months+' monthly payments of about €'+(art.price/months).toFixed(2)+' before shipping and any discount.')
+  if(quote?.country){
+   lines.push([quote.country,quote.zip].filter(Boolean).join(' '))
+   if(quote.country==='United States'){
+    lines.push(action==='Buy original'?'Please confirm the '+usDiscount+'% US discount on the painting.':'Does the '+usDiscount+'% US discount apply to this request?')
+   }
+   if(action==='Buy original')lines.push(quote.carrier?quote.carrier+' · estimated shipping €'+quote.amount.toFixed(2):'Please check shipping options for me.')
+  }
+  if(action==='Instalment plan')lines.push('We’ll agree on shipping after my last payment.')
+  else lines.push('Please confirm the details before I pay.')
  }
- return 'mailto:stupnikova.art@gmail.com?subject='+encodeURIComponent(lines[2])+'&body='+encodeURIComponent(lines.join('\r\n')+'\r\n\r\n')
+ return lines.join('\r\n')
 }
 function initDelivery(){
  const dlg=document.createElement('dialog')
@@ -33,7 +42,8 @@ function initDelivery(){
  <form id="delivery">
  <label>Painting<select id="piece" required><option value="">Choose a painting</option></select></label>
  <label>Country<select id="place" required><option value="">Choose a country</option></select></label>
- <div role="status" id="usNotice" hidden style="margin:10px 0;padding:9px 13px;border-left:2px solid #977b57;background:#efe2c780"><span style="font:24px/1.2 Hand">For US buyers*</span><br>Slovenská pošta is currently not accepting commercial parcels to the US. To help with FedEx shipping costs, I’ll take 20% off the painting when I confirm your order.<small style="display:block;margin-top:5px">* Until postal service resumes. The listed price stays the same here. Shipping is charged separately.</small></div>
+ <div role="status" id="usNotice" hidden style="margin:10px 0;padding:9px 13px;border-left:2px solid #977b57;background:#efe2c780"><span style="font:24px/1.2 Hand">For US buyers*</span><br>Slovenská pošta is currently not accepting commercial parcels to the US. To help with FedEx shipping costs, I’ll take ${usDiscount}% off the painting when I confirm your order.<small style="display:block;margin-top:5px">* Until postal service resumes. The listed price stays the same here. Shipping is charged separately.</small></div>
+ <label hidden id="otherLabel">Country or region<input id="otherCountry" maxlength="80"></label>
  <label>Postal code (optional)<input autocomplete="postal-code" id="code" maxlength="12"></label>
  <button class="solid">Calculate shipping</button></form>
  <div id="estimates" aria-live="polite"></div>
@@ -44,7 +54,12 @@ function initDelivery(){
  for(const a of paintings)if(a.price&&!a.reserved)piece.add(new Option(a.name+' · €'+a.price,a.url))
  for(const c of Object.keys(zones).sort())place.add(new Option(c,c))
  place.add(new Option('Other destination','Other'))
- const showOffer=()=>{el('#usNotice').hidden=place.value!=='United States'}
+ const other=el('#otherCountry')
+ const showOffer=()=>{
+  el('#usNotice').hidden=place.value!=='United States'
+  other.required=place.value==='Other'
+  el('#otherLabel').hidden=!other.required
+ }
  place.onchange=showOffer
  el('.close').onclick=()=>dlg.close()
  window.openShipping=()=>{
@@ -53,14 +68,10 @@ function initDelivery(){
   showOffer();dlg.showModal();dlg.scrollTop=0
   ;(piece.value?place:piece).focus()
  }
- function refresh(){
-  const link=document.querySelector('#orderDraft')
-  if(link)link.href=draftFor(currentArt,link.dataset.action,document.querySelector('#estimateMonths')?.value)
- }
  el('form').oninput=e=>{
   results.replaceChildren()
   if(e.target===place){code.value='';showOffer()}
-  if(e.target!==piece){quotes.clear();refresh()}
+  if(e.target!==piece){quotes.clear()}
  }
  el('form').onsubmit=e=>{
   e.preventDefault()
@@ -70,13 +81,16 @@ function initDelivery(){
   if(zip&&((country==='United States'&&!/^\d{5}(-\d{4})?$/.test(zip))||(country==='Ukraine'&&!/^\d{5}$/.test(zip)))){
    results.textContent='Please check your postal code.';code.focus();return
   }
-  const route=country==='Other'?'Destination to confirm':country+' '+zip
+  const destination=country==='Other'?other.value.trim():country
+  if(!destination){other.focus();return}
+  const quote={country:destination,zip}
   const lines=estimate(art,country)
   const add=(tag,text,parent=results)=>{const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
   add('strong',art.name+' · €'+art.price)
-  if(!lines.length)add('p','I’ll check insured delivery for your country. Please include the destination in your email.')
+  if(!lines.length)add('p','I’ll check insured delivery for your country. ')
   const plan=art===currentArt && document.querySelector('#panel:not([hidden]) #estimateMonths')
   if(plan){
+   quotes.set(art.url,quote)
    for(const item of lines){
     add('p',item.name+' · €'+item.amount.toFixed(2))
     add('small',item.note)
@@ -99,8 +113,7 @@ function initDelivery(){
   const update=()=>{
    const index=Array.from(results.querySelectorAll('input')).findIndex(r=>r.checked)
    const pref=lines[index]
-   quotes.set(art.url,route+'\n'+(pref?pref.name+' · estimate €'+pref.amount.toFixed(2):'Please compare insured shipping options.'))
-   refresh()
+   quotes.set(art.url,{...quote,carrier:pref?.name,amount:pref?.amount})
   }
   results.onchange=update;update()
   add('small','Review your request before sending. No payment is taken.')
@@ -110,38 +123,64 @@ function initDelivery(){
 }
 initDelivery()
 
-function reviewRequest(art,action){
- if(art.reserved&&action!=='Question')return
- const question=action==='Question'
- const draft=new URL(draftFor(art,action))
+function reviewRequest(art,action,months){
+ const question=action==='Question', print=action==='Print enquiry'
+ const original=!question&&!print
+ if(!art || (original && (!art.price || art.reserved)))return
+ const buy=action==='Buy original',hold=action==='Reservation request'
+ const saved=original?quotes.get(art.url):null
  const dlg=document.createElement('dialog')
  dlg.className='helper request'
  dlg.setAttribute('aria-labelledby','requestTitle')
  dlg.innerHTML=`<div class="bar"><em id="requestTitle"></em><button aria-label="Close" class="close">×</button></div>
  <strong></strong><div class="requestInfo"></div>
- <label><span></span><textarea rows="4" maxlength="700"></textarea></label>
+ <label class="destination">Country (optional)<select><option value="">Choose a country</option></select></label>
+ <label class="custom" hidden>Country or region<input maxlength="80"></label>
+ <div class="requestInfo preview" aria-live="polite"></div>
+ <label><span></span><textarea rows="3" maxlength="700"></textarea></label>
  <div class="helpLinks"><a class="solid">Open email app</a><button type="button">Copy message</button></div>
- <small role="status"></small><small>Send the draft to stupnikova.art@gmail.com from your email app. Nothing is sent automatically.</small>`
+ <small role="status"></small><small>Send this message to stupnikova.art@gmail.com. Nothing is sent automatically.</small>`
  document.body.append(dlg)
- const el=s=>dlg.querySelector(s)
- el('#requestTitle').textContent=question?'Ask me about this painting':'Review your order'
- el('strong').textContent=art.name+(question?'':' · €'+art.price)
- el('.requestInfo').textContent=question?'I’ll reply by email.':(quotes.get(art.url)||'Delivery to be confirmed.')+'\nI’ll confirm availability, insured delivery and payment details by email. You pay any import charges due on arrival separately. No payment is taken here.'
- el('span').textContent=question?'Your question':'Note or destination (optional)'
- const body=draft.searchParams.get('body')
+ const el=s=>dlg.querySelector(s),place=el('select'),other=el('input'),note=el('textarea')
+ el('#requestTitle').textContent=question?'Ask me about this painting':print?'Ask about a print':buy?'Buy the original':hold?'Reserve this painting':'Pay monthly'
+ el('strong').textContent=art.name+(original?' · €'+art.price:'')
+ el('.requestInfo').textContent=question?'I’ll reply by email.':print?'I’ll check if a print is possible.':buy?'I’ll email you the price, shipping cost and how to pay. No payment here. Import charges are separate.':'I’ll confirm the details by email. No payment here.'
+ el('span').textContent=question?'Your question':hold?'Until what date?':'Your message (optional)'
+ el('.destination').hidden=!original
+ if(original){
+  for(const c of Object.keys(zones).sort())place.add(new Option(c,c))
+  place.add(new Option('Other destination','Other'))
+  if(saved){
+   place.value=Object.hasOwn(zones,saved.country)?saved.country:'Other'
+   if(place.value==='Other')other.value=saved.country
+  }
+ }
  const update=()=>{
-  draft.searchParams.set('body',body+el('textarea').value)
-  el('a').href=draft.href.replaceAll('+','%20')
-  el('[role=status]').textContent=''
+  el('.custom').hidden=place.value!=='Other'
+  const country=place.value==='Other'?other.value.trim():place.value
+  const quote=country===saved?.country?saved:{country}
+  const body=orderText(art,action,months,quote)
+  el('.preview').textContent=body
+  const message=body+'\r\n\r\n'+(hold?'Please hold until: ':'')+note.value
+  const link=el('a')
+  link.href='mailto:stupnikova.art@gmail.com?subject='+encodeURIComponent(action+' — '+art.name)+'&body='+encodeURIComponent(message)
+  const status=el('[role=status]')
+  status.textContent=''
+  const valid=()=>{
+   if(place.value==='Other'&&!country){status.textContent='Please enter your country.';other.focus();return false}
+   if((hold||question)&&!note.value.trim()){status.textContent=hold?'Please enter a date.':'Please enter your question.';note.focus();return false}
+   return true
+  }
+  link.onclick=e=>{if(!valid())e.preventDefault()}
+  el('.helpLinks button').onclick=async()=>{
+   if(!valid())return
+   try{await navigator.clipboard.writeText(message);status.textContent='Copied. Paste into your email app.'}
+   catch{status.textContent=message}
+  }
  }
- el('textarea').oninput=update;update()
- el('.helpLinks button').onclick=async()=>{
-  const text=draft.searchParams.get('body')
-  try{await navigator.clipboard.writeText(text);el('[role=status]').textContent='Copied. Paste into your email app.'}
-  catch{el('[role=status]').textContent=text}
- }
+ place.onchange=other.oninput=note.oninput=update;update()
  el('.close').onclick=()=>dlg.close()
  dlg.onclose=()=>dlg.remove()
  dlg.showModal()
- if(question)el('textarea').focus()
+ if(question)note.focus()
 }
