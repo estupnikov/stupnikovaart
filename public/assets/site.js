@@ -501,6 +501,24 @@
       width: 1300,
       height: 1715,
       alt: "A green monster wraps its arms around a barefoot child at one end of a long hallway. Coats hang on hooks above them."
+    },
+    {
+      slug: "hold-your-breath",
+      name: "Hold Your Breath",
+      artists: "Sofia & Tania Stupnikova",
+      price: 720,
+      status: "available",
+      size: [
+        60,
+        60
+      ],
+      medium: "Acrylic on canvas",
+      year: 2023,
+      kg: 3,
+      image: 22,
+      width: 1600,
+      height: 1600,
+      alt: "Medusa looks straight at us over the water. Blue snakes flecked with gold curl around her face, and bubbles rise past her shoulders."
     }
   ];
 

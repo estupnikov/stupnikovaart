@@ -15,6 +15,7 @@ export function paintingMeta(art) {
     section: "works",
     painting: true,
     title: art.name,
+    artists: art.artists,
     description: `${art.alt} · ${art.medium} · ${dimensions(art)}`,
     archive: art.archive,
     image: imageBase(art) + ".webp",
@@ -64,7 +65,7 @@ function article(art, intro) {
     ? `<em>${escape(intro.heading)}</em><p>${escape(intro.text)}</p><a class="link" href="#n0" data-note="0">Read my notes ↓</a>`
     : '<button class="link" data-story>Read the story ↓</button>';
   return `<article><a class="small" href="works.html">← All paintings</a><h1>${name}</h1>
-<div class="details">${escape(art.medium)} · ${dimensions(art)}<br>${art.year} · Košice, Slovakia</div>${audio}${purchase(art)}
+<div class="details">${art.artists ? escape(art.artists) + "<br>" : ""}${escape(art.medium)} · ${dimensions(art)}<br>${art.year} · Košice, Slovakia</div>${audio}${purchase(art)}
 <div class="aside">${link}<button class="stamp">Zoom in</button></div><button class="bot" type="button" data-request="question">Ask me about this painting</button></article>`;
 }
 
