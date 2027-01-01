@@ -31,7 +31,7 @@ function bindPainting(art) {
       .querySelectorAll(selector)
       .forEach((button) => button.addEventListener("click", () => action(button)));
   onClick(".art,.stamp", () => inspectPainting(art.name, src));
-  onClick(".frags [data-title]", (button) =>
+  onClick(".frags [data-title], .journal button[data-title]", (button) =>
     inspectPainting(button.dataset.title, src, button.firstElementChild),
   );
   onClick("#stories .crop", (crop) =>
