@@ -61,3 +61,49 @@ if (stories) {
     }),
   );
 }
+
+// Keep the answer readable when scripts are disabled.
+const ice = document.querySelector("[data-ice-word]");
+if (ice) {
+  const answer = "ETERNITY";
+  ice.innerHTML = `Tap the letters in order.
+    <span class="iceTiles"></span>
+    <output aria-live="polite"></output>
+    <button type="button" class="link" data-reset>Start again</button>
+    <button type="button" class="link" data-reveal>Show the answer</button>`;
+  const tiles = ice.querySelector(".iceTiles");
+  const status = ice.querySelector("output");
+  const reveal = ice.querySelector("[data-reveal]");
+  let word = "";
+  function render() {
+    const done = word === answer;
+    status.textContent = done ? "ETERNITY. One less job for Gerda." : word.padEnd(8, "·");
+    reveal.hidden = done;
+    for (const tile of tiles.children) tile.disabled = done || tile.hasAttribute("data-used");
+  }
+  for (const letter of "EINERTYT") {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.textContent = letter;
+    tile.addEventListener("click", () => {
+      if (letter !== answer[word.length]) {
+        status.textContent = word.padEnd(8, "·") + "  Try another cube";
+        return;
+      }
+      word += letter;
+      tile.setAttribute("data-used", "");
+      render();
+    });
+    tiles.append(tile);
+  }
+  ice.querySelector("[data-reset]").addEventListener("click", () => {
+    word = "";
+    for (const tile of tiles.children) tile.removeAttribute("data-used");
+    render();
+  });
+  reveal.addEventListener("click", () => {
+    word = answer;
+    render();
+  });
+  render();
+}
