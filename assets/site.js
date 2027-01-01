@@ -536,6 +536,23 @@
       width: 1600,
       height: 1600,
       alt: "A huge wasp bites into a transparent flying saucer above a city street. A second saucer bends the windows on the left. Two little blue creatures look up, one beside a suitcase."
+    },
+    {
+      slug: "what-happens-in-a-fairy-circle",
+      name: "What Happens in a Fairy Circle Stays in a Fairy Circle",
+      price: 885,
+      status: "available",
+      size: [
+        65,
+        85
+      ],
+      medium: "Acrylic and watercolour pencils on canvas",
+      year: 2023,
+      kg: 5,
+      image: 24,
+      width: 1440,
+      height: 1876,
+      alt: "A mushroom clings to the railing of a concrete staircase. Below, a little green witch stands on a stone in a ring of red mushrooms. Sunlight falls across the grass growing at her feet."
     }
   ];
 
