@@ -309,5 +309,22 @@
     "width": 1440,
     "height": 1876,
     "alt": "A mushroom clings to the railing of a concrete staircase. Below, a little green witch stands on a stone in a ring of red mushrooms. Sunlight falls across the grass growing at her feet."
+  },
+  {
+    "slug": "the-spaghetti-monster-bathing",
+    "name": "The Spaghetti Monster Bathing",
+    "price": 995,
+    "status": "available",
+    "size": [
+      75,
+      75
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2023,
+    "kg": 5,
+    "image": 25,
+    "width": 1600,
+    "height": 1600,
+    "alt": "The Flying Spaghetti Monster sits in a green bowl of tomato sauce, holding a colander on his head. A winged bottle approaches. A wedge of cheese sticks out its tongue."
   }
 ]
