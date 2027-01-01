@@ -433,6 +433,23 @@
       width: 1480,
       height: 1480,
       alt: "Two cockroaches play tic-tac-toe on a skull beside white flowers. Two more stand by a chalk drawing on the table."
+    },
+    {
+      slug: "after-another-global-extinction",
+      name: "After Another Global Extinction, or Thank You for Freeing the Planet for Us",
+      price: 1150,
+      status: "available",
+      size: [
+        80,
+        80
+      ],
+      medium: "Acrylic on canvas",
+      year: 2024,
+      kg: 5,
+      image: 18,
+      width: 1480,
+      height: 1480,
+      alt: "One dinosaur photographs another beside a rusted metal sphere at the foot of an icy cliff. In the puddle below, a kitten poses beside the sphere."
     }
   ];
 
