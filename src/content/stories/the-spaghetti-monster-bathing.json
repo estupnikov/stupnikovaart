@@ -1,0 +1,50 @@
+{
+  "story": [
+    "My husband missed the Flying Spaghetti Monster.",
+    "When we left Kyiv because of the war, we had to leave the painting behind. So I painted him another one. This time I caught the Almighty in the bath.",
+    "I’m a part-time Pastafarian. I’m particularly fond of the original commandments. As I understand them, you’re encouraged to enjoy yourself and let other people get on with enjoying themselves too. I can manage that.",
+    "As for the little fellow in the bottom left corner, I was trying to paint a piece of cheese. I have no idea at what point it became SpongeBob.",
+    "I’ll certainly paint the Monster again.",
+    "Ramen!"
+  ],
+  "notes": [
+    {
+      "label": "The first Monster",
+      "title": "The one we left in Kyiv",
+      "paragraphs": [
+        "My husband still likes this one better.",
+        "<img src=\"assets/paintings/flying-spaghetti-monster-2021.webp\" width=\"980\" height=\"973\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\" alt=\"The first Flying Spaghetti Monster has eyes on long stalks. A fork holds up a tomato above a pirate hat against a background of gold handwriting.\"><small><i>Flying Spaghetti Monster</i> · Kyiv, 2021<br>Acrylic on canvas · 50 × 50 cm · Not for sale</small>",
+        "In Kyiv he had two meatballs and two eyes. In Košice I seem to have made the meatballs do both jobs."
+      ]
+    },
+    {
+      "label": "Sofia’s Monster",
+      "title": "How do you keep a colander on your head?",
+      "paragraphs": [
+        "<button class=\"link\" data-title=\"The colander\"><span style=\"background-position:34% 0%;background-size:320%\">Look at the painting +</span></button>",
+        "One strand of spaghetti has to hold it in place. When my daughter Sofia made her little sculpture, she remembered that strand.",
+        "<img src=\"assets/paintings/sofia-spaghetti.webp\" width=\"864\" height=\"1536\" loading=\"lazy\" style=\"display:block;width:100%;max-width:420px;aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 44%\" alt=\"Sofia’s sculpted Monster sits in a green bowl of red sauce. A single strand loops up to the silver colander.\"><small>Sculpture by Sofia Stupnikova</small>"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The cheese",
+      "position": "0% 100%"
+    },
+    {
+      "title": "Meatball eyes",
+      "position": "48% 13%"
+    },
+    {
+      "title": "Room service",
+      "position": "100% 8%"
+    }
+  ],
+  "related": [
+    "what-happens-in-a-fairy-circle",
+    "and-let-the-whole-world-wait",
+    "take-care-of-the-cockroaches-in-your-head",
+    "trespassers-w"
+  ]
+}
