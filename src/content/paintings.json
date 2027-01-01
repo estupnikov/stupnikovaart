@@ -240,5 +240,22 @@
     "width": 1600,
     "height": 1599,
     "alt": "A skeleton sits in a bath with a yellow rubber duck. Blue tentacles curl across the floor of a room tilting to one side."
+  },
+  {
+    "slug": "rule-of-two-walls",
+    "name": "Rule of Two Walls",
+    "price": 885,
+    "status": "available",
+    "size": [
+      65,
+      85
+    ],
+    "medium": "Acrylic and watercolour pencils on canvas",
+    "year": 2023,
+    "kg": 5,
+    "image": 21,
+    "width": 1300,
+    "height": 1715,
+    "alt": "A green monster wraps its arms around a barefoot child at one end of a long hallway. Coats hang on hooks above them."
   }
 ]
