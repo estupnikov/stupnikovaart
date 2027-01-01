@@ -326,5 +326,22 @@
     "width": 1600,
     "height": 1600,
     "alt": "The Flying Spaghetti Monster sits in a green bowl of tomato sauce, holding a colander on his head. A winged bottle approaches. A wedge of cheese sticks out its tongue."
+  },
+  {
+    "slug": "eva-open-the-door",
+    "name": "Eva, open the door!",
+    "price": 485,
+    "status": "available",
+    "size": [
+      55,
+      55
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2023,
+    "kg": 3,
+    "image": 26,
+    "width": 1600,
+    "height": 1600,
+    "alt": "A snake looks out from a staircase. At the top, a red handprint and a shadowy figure show through frosted glass. Apples lead to a blue door below and are reflected on the ceiling."
   }
 ]
