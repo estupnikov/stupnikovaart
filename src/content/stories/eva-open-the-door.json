@@ -1,0 +1,50 @@
+{
+  "story": [
+    "There are two doors. Which one would you open?",
+    "One day in Košice, on our way back from my daughter’s lesson, Sofia spotted an alien monster behind the glass door of a block of flats.",
+    "It was a houseplant. I took a photograph.",
+    "I tried all sorts of monsters behind that glass. Somehow, by the time I’d finished, there was a woman there. And once I knew her name was Eva, I had to put a snake on the stairs.",
+    "I still don’t know where the blue door leads."
+  ],
+  "notes": [
+    {
+      "label": "The monster",
+      "title": "Can you see what Sofia saw?",
+      "paragraphs": [
+        "<img src=\"assets/paintings/eva-door.webp\" width=\"800\" height=\"1422\" loading=\"lazy\" style=\"display:block;width:100%;max-width:330px;height:auto\" alt=\"Long pointed leaves spread like limbs behind the rippled glass of a brown door.\"><small>Košice · 1 February 2023</small>",
+        "A neurologist I know once pointed out that the stairs in my paintings always go up. She thought it meant I had a positive outlook on life.",
+        "I rather like her explanation. Mine is that stairs going down are much harder to draw."
+      ]
+    },
+    {
+      "label": "The apples",
+      "title": "How did the apples get onto the ceiling?",
+      "paragraphs": [
+        "<img src=\"assets/paintings/eva-march-10.webp\" width=\"980\" height=\"975\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\" alt=\"The painting in progress. Apples lie on the floor, the ceiling is still blank and the snake has yet to appear.\"><small>On my easel · 10 March 2023</small>",
+        "The apples were already on the floor. I laid tracing paper over them and put a dab of acrylic on the paper over each apple. Then I pressed the paper against the ceiling in the painting.",
+        "When I peeled it off, every apple had its place in the reflection.",
+        "<button class=\"link\" data-title=\"The reflection\"><span style=\"background-position:72% 0%;background-size:320%\">Look up +</span></button>"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The handprint",
+      "position": "31% 0%"
+    },
+    {
+      "title": "On the stairs",
+      "position": "22% 81%"
+    },
+    {
+      "title": "The blue door",
+      "position": "72% 45%"
+    }
+  ],
+  "related": [
+    "what-happens-in-a-fairy-circle",
+    "after-another-global-extinction",
+    "sorry-i-have-nowhere-to-go-home-to",
+    "hold-your-breath"
+  ]
+}
