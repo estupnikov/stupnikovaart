@@ -1,0 +1,48 @@
+{
+  "story": [
+    "The mushroom has learnt to use the handrail. And the concrete floor has started growing grass.",
+    "I painted this in 2023, a year after the war forced me to leave Ukraine. I was still feeling very much out of place in Slovakia. I looked at these little creatures and thought, how on earth are they going to live here?",
+    "They’d had a perfectly good forest of their own. Now here they were, in an abandoned building, waiting for a little swamp witch to work out how to get them home.",
+    "It’s only now, looking at that patch of grass, that it occurs to me she might be bringing the forest to them.",
+    "I wonder what the upstairs will look like by spring."
+  ],
+  "notes": [
+    {
+      "label": "On the stairs",
+      "title": "What’s the mushroom holding on to?",
+      "paragraphs": [
+        "Look just below the cap, on the left. There’s a little green hand wrapped round the railing.",
+        "<button class=\"link\" data-title=\"On the stairs\"><span style=\"background-position:37% 23%;background-size:320%\">Take a closer look +</span></button>",
+        "I’d love to know how he gets that cap through a doorway."
+      ]
+    },
+    {
+      "label": "The concrete",
+      "title": "I wanted a proper ruin",
+      "paragraphs": [
+        "I have a weakness for enclosed spaces, especially abandoned buildings. I got rather carried away with the stairs and the beams and never quite got round to letting the place fall apart.",
+        "I’m very pleased with the concrete, though. Especially where the rust has run down it."
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The swamp witch",
+      "position": "38% 98%"
+    },
+    {
+      "title": "On the stairs",
+      "position": "37% 23%"
+    },
+    {
+      "title": "Up on the ledge",
+      "position": "90% 0%"
+    }
+  ],
+  "related": [
+    "sorry-i-have-nowhere-to-go-home-to",
+    "uprooted",
+    "rule-of-two-walls",
+    "trespassers-w"
+  ]
+}
