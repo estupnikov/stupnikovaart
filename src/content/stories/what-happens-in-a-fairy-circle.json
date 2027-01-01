@@ -14,7 +14,7 @@
         "Look just below the cap, on the left. There’s a little green hand wrapped round the railing.",
         "<button class=\"link\" data-title=\"On the stairs\"><span style=\"background-position:37% 23%;background-size:320%\">Take a closer look +</span></button>",
         "For my birthday, my daughter Sofia made me a little sculpture of the mushroom from the stairs.",
-        "<img src=\"assets/paintings/sofia-mushroom.webp\" width=\"1536\" height=\"864\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\" alt=\"A little green mushroom with a spotted yellow cap stands with his legs wide apart, holding a short piece of railing in one hand and steadying his cap with the other.\"><small>Sofia Stupnikova · A birthday gift</small>",
+        "<img src=\"assets/paintings/sofia-mushroom.webp\" width=\"864\" height=\"1536\" loading=\"lazy\" style=\"display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 15%\" alt=\"A little green mushroom with a spotted yellow cap stands with his legs wide apart, holding a short piece of railing in one hand and steadying his cap with the other.\"><small>Sofia Stupnikova · A birthday gift</small>",
         "He’s made it out of the painting. He’s taken a bit of the railing with him, too."
       ]
     },
