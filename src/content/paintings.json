@@ -343,5 +343,22 @@
     "width": 1600,
     "height": 1600,
     "alt": "A snake looks out from a staircase. At the top, a red handprint and a shadowy figure show through frosted glass. Apples lead to a blue door below and are reflected on the ceiling."
+  },
+  {
+    "slug": "waiting-for-gerda",
+    "name": "Waiting for Gerda",
+    "price": 885,
+    "status": "available",
+    "size": [
+      65,
+      85
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2023,
+    "kg": 5,
+    "image": 27,
+    "width": 1440,
+    "height": 1873,
+    "alt": "A pink octopus peers through the blue window of a frozen laboratory. Four little skeletons sit above a pair of ice skates. Eyes peek out of a pot and from under a cabinet. Eight lettered ice cubes lie around a crack in the ice."
   }
 ]

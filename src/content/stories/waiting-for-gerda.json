@@ -1,0 +1,52 @@
+{
+  "story": [
+    "I’ve always thought Gerda should have stayed with the little robber girl.",
+    "Here was someone who wanted her to stay. And off she went, all that way north, after a boy who’d gone off with the Snow Queen.",
+    "Every winter I go through my favourite films and series looking for snow and ice. I also have a soft spot for the sort of laboratory in science fiction where something has clearly gone very wrong.",
+    "I was listening to Oleg Medvedev singing <i>Kai</i> when it occurred to me that the Snow Queen’s palace could look a lot like one of those laboratories.",
+    "And what if Kai wasn’t the only one who couldn’t put the word together?",
+    "I may have been a little hasty about Gerda. Quite a few people seem to be waiting for her."
+  ],
+  "notes": [
+    {
+      "label": "The ice cubes",
+      "title": "Can you help Kai?",
+      "paragraphs": [
+        "There are eight ice cubes on the floor. Each one carries a letter. The Snow Queen wants a word for something that goes on forever.",
+        "<button class=\"link\" data-title=\"Letters in the ice\"><span style=\"background-position:0% 100%;background-size:380%\">Look at the letters +</span></button>",
+        "<span data-ice-word>The word is <i>eternity</i>.</span>"
+      ]
+    },
+    {
+      "label": "The waiting room",
+      "title": "Who else is waiting?",
+      "paragraphs": [
+        "Start with the skates. Now look up one shelf.",
+        "<button class=\"link\" data-title=\"On the top shelf\"><span style=\"background-position:0% 7%;background-size:320%\">Look up +</span></button>",
+        "Before you decide how many are waiting, check under the cupboard. And has anyone looked in the pot?",
+        "When I was little, I felt terribly sorry for the alien in Ray Bradbury’s <i>Referent</i>. Every time somebody decided what it was, it had to become that thing.",
+        "I feel much the same about my paintings. I can tell you how this one came about. I’d rather let you decide who’s on the other side of the glass."
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The skates",
+      "position": "0% 53%"
+    },
+    {
+      "title": "Behind the glass",
+      "position": "78% 39%"
+    },
+    {
+      "title": "Under the lid",
+      "position": "100% 81%"
+    }
+  ],
+  "related": [
+    "after-another-global-extinction",
+    "eva-open-the-door",
+    "what-happens-in-a-fairy-circle",
+    "and-let-the-whole-world-wait"
+  ]
+}

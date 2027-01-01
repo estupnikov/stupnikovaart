@@ -240,6 +240,50 @@
       })
     );
   }
+  var ice = document.querySelector("[data-ice-word]");
+  if (ice) {
+    let render = function() {
+      const done = word === answer;
+      status.textContent = done ? "ETERNITY. One less job for Gerda." : word.padEnd(8, "·");
+      reveal.hidden = done;
+      for (const tile of tiles.children) tile.disabled = done || tile.hasAttribute("data-used");
+    };
+    const answer = "ETERNITY";
+    ice.innerHTML = `Tap the letters in order.
+    <span class="iceTiles"></span>
+    <output aria-live="polite"></output>
+    <button type="button" class="link" data-reset>Start again</button>
+    <button type="button" class="link" data-reveal>Show the answer</button>`;
+    const tiles = ice.querySelector(".iceTiles");
+    const status = ice.querySelector("output");
+    const reveal = ice.querySelector("[data-reveal]");
+    let word = "";
+    for (const letter of "EINERTYT") {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.textContent = letter;
+      tile.addEventListener("click", () => {
+        if (letter !== answer[word.length]) {
+          status.textContent = word.padEnd(8, "·") + "  Try another cube";
+          return;
+        }
+        word += letter;
+        tile.setAttribute("data-used", "");
+        render();
+      });
+      tiles.append(tile);
+    }
+    ice.querySelector("[data-reset]").addEventListener("click", () => {
+      word = "";
+      for (const tile of tiles.children) tile.removeAttribute("data-used");
+      render();
+    });
+    reveal.addEventListener("click", () => {
+      word = answer;
+      render();
+    });
+    render();
+  }
 
   // src/content/paintings.json
   var paintings_default = [
@@ -587,6 +631,23 @@
       width: 1600,
       height: 1600,
       alt: "A snake looks out from a staircase. At the top, a red handprint and a shadowy figure show through frosted glass. Apples lead to a blue door below and are reflected on the ceiling."
+    },
+    {
+      slug: "waiting-for-gerda",
+      name: "Waiting for Gerda",
+      price: 885,
+      status: "available",
+      size: [
+        65,
+        85
+      ],
+      medium: "Acrylic on canvas",
+      year: 2023,
+      kg: 5,
+      image: 27,
+      width: 1440,
+      height: 1873,
+      alt: "A pink octopus peers through the blue window of a frozen laboratory. Four little skeletons sit above a pair of ice skates. Eyes peek out of a pot and from under a cabinet. Eight lettered ice cubes lie around a crack in the ice."
     }
   ];
 

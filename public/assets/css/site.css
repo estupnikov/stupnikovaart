@@ -1616,3 +1616,24 @@ article .hint button.link::after {
     margin-bottom: 70px;
   }
 }
+
+.iceTiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  max-width: 260px;
+  margin: 12px 0;
+}
+.iceTiles button {
+  min-height: 48px;
+  background: linear-gradient(140deg, #fff, #dce8f2 65%, #b1c9df);
+  color: #23384d;
+  border: 1px solid #849db5;
+  border-radius: 6px;
+  font: 22px Book;
+}
+.iceTiles button:enabled:hover { border-color: #23384d; }
+.iceTiles button:disabled { opacity: .4; cursor: default; }
+[data-ice-word] output { display: block; margin-bottom: 10px; }
+[data-ice-word] [data-reset] { margin-right: 14px; }
+[data-ice-word] [hidden] { display: none; }
