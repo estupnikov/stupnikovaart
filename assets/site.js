@@ -467,6 +467,23 @@
       width: 1480,
       height: 1480,
       alt: "A small pink dragon crouches in green ivy beneath the words GO HOME. Someone has painted over the word above them."
+    },
+    {
+      slug: "and-let-the-whole-world-wait",
+      name: "And Let the Whole World Wait",
+      price: 1150,
+      status: "available",
+      size: [
+        80,
+        80
+      ],
+      medium: "Acrylic on canvas",
+      year: 2023,
+      kg: 5,
+      image: 20,
+      width: 1600,
+      height: 1599,
+      alt: "A skeleton sits in a bath with a yellow rubber duck. Blue tentacles curl across the floor of a room tilting to one side."
     }
   ];
 
