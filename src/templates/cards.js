@@ -25,7 +25,7 @@ export function picture(art, variant, lazy = false) {
 
 export function card(art, variant = "normal", lazy = false) {
   const status = { sold: "Sold · ", reserved: "Reserved · ", available: "" }[art.status];
-  return `<a class="card" href="${art.slug}.html">${picture(art, variant, lazy)}<div><span>${escape(art.name)}</span><b>${status}€${art.price}</b></div><small>${dimensions(art)} · ${art.year}</small></a>`;
+  return `<a class="card" href="${art.slug}.html">${picture(art, variant, lazy)}<div><span>${escape(art.name)}</span><b>${status}€${art.price}</b></div><small>${art.artists ? escape(art.artists) + "<br>" : ""}${dimensions(art)} · ${art.year}</small></a>`;
 }
 
 export function renderPage(source, slug, catalog, wall) {

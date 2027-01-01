@@ -41,7 +41,7 @@ function footer(slug) {
 export function layout(page, body, asset, production = false) {
   const base = production ? productionUrl : siteUrl;
   const url = base + (page.slug === "index" ? "" : page.slug + ".html");
-  const title = escape(page.title) + " · Tania Stupnikova";
+  const title = escape(page.title) + " · " + escape(page.artists || "Tania Stupnikova");
   const description = escape(page.description);
   const styles = ["site", "visits"];
   if (page.archive) styles.push("archive");
