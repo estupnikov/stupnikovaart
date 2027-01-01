@@ -1,0 +1,49 @@
+{
+  "story": [
+    "I hate wasps. I could happily spend the rest of my life painting them.",
+    "Look at that waist. Those jaws. I wanted another go at painting a wasp, and this time I gave her a whole city and a flying saucer to chew on.",
+    "For a long time I thought I should have left the street empty. Then I began to wonder if the two little creatures down there might be her children.",
+    "Which would make quite a difference to who the trespassers are."
+  ],
+  "notes": [
+    {
+      "label": "Find the UFOs",
+      "title": "Can you find both flying saucers?",
+      "paragraphs": [
+        "One is in the wasp’s jaws. Try to find the other one before you read on.",
+        "<button class=\"link\" data-title=\"The second saucer\"><span style=\"background-position:0% 15%;background-size:190%\">Show me the second one +</span></button>",
+        "Follow the windows up the left side of the street. See where they bend? I wanted you to be able to see the city through the hull. I had a lovely time working out what would happen to all those straight lines."
+      ]
+    },
+    {
+      "label": "Let’s Fly!",
+      "title": "Last time, there was a cow",
+      "paragraphs": [
+        "I painted <i>Let’s Fly!</i> in Kyiv in 2021. Back then I was wondering what an alien might be afraid of. What if the monster in somebody else’s nightmares is just a wasp?",
+        "<img src=\"assets/paintings/lets-fly-2021.webp\" width=\"980\" height=\"650\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\" alt=\"A wasp approaches two green aliens as a flying saucer lifts a cow into the air. Red symbols surround the scene.\"><small>Let’s Fly! · 2021 · Private collection<br>Symbols by @soniacosmic</small>",
+        "I wanted to paint another version. Somewhere along the way I lost the cow, the joke and any certainty about whose side I was on.",
+        "I kept the wasp."
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "Bent windows",
+      "position": "0% 19%"
+    },
+    {
+      "title": "The bite",
+      "position": "64% 37%"
+    },
+    {
+      "title": "The suitcase",
+      "position": "12% 100%"
+    }
+  ],
+  "related": [
+    "after-another-global-extinction",
+    "take-care-of-the-cockroaches-in-your-head",
+    "and-let-the-whole-world-wait",
+    "uprooted"
+  ]
+}

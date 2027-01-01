@@ -519,6 +519,23 @@
       width: 1600,
       height: 1600,
       alt: "Medusa looks straight at us over the water. Blue snakes flecked with gold curl around her face, and bubbles rise past her shoulders."
+    },
+    {
+      slug: "trespassers-w",
+      name: "TRESPASSERS W",
+      price: 815,
+      status: "available",
+      size: [
+        75,
+        75
+      ],
+      medium: "Acrylic and watercolour pencils on canvas",
+      year: 2023,
+      kg: 5,
+      image: 23,
+      width: 1600,
+      height: 1600,
+      alt: "A huge wasp bites into a transparent flying saucer above a city street. A second saucer bends the windows on the left. Two little blue creatures look up, one beside a suitcase."
     }
   ];
 
@@ -1021,7 +1038,7 @@
     const onClick = (selector, action) => document.querySelectorAll(selector).forEach((button) => button.addEventListener("click", () => action(button)));
     onClick(".art,.stamp", () => inspectPainting(art.name, src));
     onClick(
-      ".frags [data-title]",
+      ".frags [data-title], .journal button[data-title]",
       (button) => inspectPainting(button.dataset.title, src, button.firstElementChild)
     );
     onClick(
