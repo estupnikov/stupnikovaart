@@ -17,12 +17,20 @@
       ]
     },
     {
-      "label": "That blue",
+      "label": "Tiny arms",
+      "title": "How do you hold a camera with arms that short?",
+      "paragraphs": [
+        "Try finding a photograph of a dinosaur taking a photograph. From behind.",
+        "A friend in Portugal sent me four pictures of her hand holding a camera. This is one of them.",
+        "<img src=\"assets/paintings/18-camera.webp\" width=\"720\" height=\"620\" loading=\"lazy\" style=\"display:block;width:100%;height:auto\" alt=\"A friend’s right hand holding a camera, seen from behind.\">",
+        "That settled the question of where the fingers go. I still had to work out how to get that little arm to reach."
+      ]
+    },
+    {
       "title": "All I wanted to paint was snow",
       "paragraphs": [
         "Most years, as soon as winter comes around, I want to paint snow. You’d think by now I’d remember how difficult it is.",
-        "One of my favourite colours is Brilliant Blue. It gives you that piercing cold. I toned it down with a little raw umber here.",
-        "Then there was the small matter of finding out what a dinosaur looks like from behind, taking a photograph."
+        "One of my favourite colours is Brilliant Blue. It gives you that piercing cold. I toned it down with a little raw umber here."
       ]
     }
   ],
@@ -44,6 +52,6 @@
     "take-care-of-the-cockroaches-in-your-head",
     "the-land-of-the-free",
     "uprooted",
-    "shit-happens"
+    "sorry-i-have-nowhere-to-go-home-to"
   ]
 }
