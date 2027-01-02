@@ -12,9 +12,9 @@
       "label": "The ice cubes",
       "title": "Can you help Kai?",
       "paragraphs": [
-        "There are eight ice cubes on the floor. Each one carries a letter. The Snow Queen wants a word for something that goes on forever.",
-        "<button class=\"link\" data-title=\"Letters in the ice\"><span style=\"background-position:0% 100%;background-size:380%\">Look at the letters +</span></button>",
-        "<span data-ice-word>The word is <i>eternity</i>.</span>"
+        "I painted a letter on each of the eight ice cubes. Can you put them together to make a word for something that has no end?",
+        "<button class=\"link\" data-title=\"Letters in the ice\"><span style=\"background-position:0% 100%;background-size:380%\">Find them on the floor +</span></button>",
+        "<span data-ice-word>The word is <i>infinity</i>.</span>"
       ]
     },
     {

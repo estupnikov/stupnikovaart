@@ -1621,11 +1621,24 @@ article .hint button.link::after {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
-  max-width: 260px;
+  max-width: 440px;
   margin: 12px 0;
 }
+.iceTiles.large {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 370px;
+}
+[data-enlarge] { margin-left: 8px; }
+.iceTiles button::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1;
+  background: url(../paintings/gerda-cubes.webp) var(--cube) / 400% 200% no-repeat;
+  margin-bottom: 3px;
+}
 .iceTiles button {
-  min-height: 48px;
+  overflow: hidden;
+  padding: 0 0 3px;
   background: linear-gradient(140deg, #fff, #dce8f2 65%, #b1c9df);
   color: #23384d;
   border: 1px solid #849db5;
@@ -1633,7 +1646,8 @@ article .hint button.link::after {
   font: 22px Book;
 }
 .iceTiles button:enabled:hover { border-color: #23384d; }
-.iceTiles button:disabled { opacity: .4; cursor: default; }
+.iceTiles button:disabled { cursor: default; opacity: 1; }
+.iceTiles:has(:enabled) button:disabled { opacity: .45; }
 [data-ice-word] output { display: block; margin-bottom: 10px; }
 [data-ice-word] [data-reset] { margin-right: 14px; }
 [data-ice-word] [hidden] { display: none; }

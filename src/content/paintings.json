@@ -360,5 +360,22 @@
     "width": 1440,
     "height": 1873,
     "alt": "A pink octopus peers through the blue window of a frozen laboratory. Four little skeletons sit above a pair of ice skates. Eyes peek out of a pot and from under a cabinet. Eight lettered ice cubes lie around a crack in the ice."
+  },
+  {
+    "slug": "impersonator",
+    "name": "Impersonator",
+    "price": 605,
+    "status": "available",
+    "size": [
+      55,
+      55
+    ],
+    "medium": "Acrylic on canvas",
+    "year": 2023,
+    "kg": 3,
+    "image": 28,
+    "width": 1080,
+    "height": 1080,
+    "alt": "A red tentacle curls out of a laptop beside an open book and a polka-dot mug. Sunlight falls across the desk while rain streaks the windows."
   }
 ]
