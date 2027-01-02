@@ -65,8 +65,9 @@ if (stories) {
 // Keep the answer readable when scripts are disabled.
 const ice = document.querySelector("[data-ice-word]");
 if (ice) {
-  const answer = "ETERNITY";
-  ice.innerHTML = `Tap the letters in order.
+  const answer = "INFINITY";
+  ice.innerHTML = `Tap the cubes in order.
+    <button type="button" class="link" data-enlarge aria-pressed="false">Larger cubes +</button>
     <span class="iceTiles"></span>
     <output aria-live="polite"></output>
     <button type="button" class="link" data-reset>Start again</button>
@@ -74,17 +75,32 @@ if (ice) {
   const tiles = ice.querySelector(".iceTiles");
   const status = ice.querySelector("output");
   const reveal = ice.querySelector("[data-reveal]");
+  ice.querySelector("[data-enlarge]").addEventListener("click", ({ currentTarget }) => {
+    const large = tiles.classList.toggle("large");
+    currentTarget.setAttribute("aria-pressed", String(large));
+    currentTarget.textContent = large ? "Smaller cubes −" : "Larger cubes +";
+  });
   let word = "";
   function render() {
     const done = word === answer;
-    status.textContent = done ? "ETERNITY. One less job for Gerda." : word.padEnd(8, "·");
+    status.textContent = done ? "INFINITY. One less job for Gerda." : word.padEnd(8, "·");
     reveal.hidden = done;
+    const order = Array.from(tiles.children);
+    if (done) {
+      for (const letter of answer) {
+        const index = order.findIndex((tile) => tile.textContent === letter);
+        tiles.append(order.splice(index, 1)[0]);
+      }
+    } else if (!word) {
+      tiles.append(...original);
+    }
     for (const tile of tiles.children) tile.disabled = done || tile.hasAttribute("data-used");
   }
-  for (const letter of "EINERTYT") {
+  for (const [index, letter] of [..."FINTIINY"].entries()) {
     const tile = document.createElement("button");
     tile.type = "button";
     tile.textContent = letter;
+    tile.style.setProperty("--cube", ((index % 4) * 100) / 3 + "% " + (index < 4 ? "0%" : "100%"));
     tile.addEventListener("click", () => {
       if (letter !== answer[word.length]) {
         status.textContent = word.padEnd(8, "·") + "  Try another cube";
@@ -96,6 +112,7 @@ if (ice) {
     });
     tiles.append(tile);
   }
+  const original = Array.from(tiles.children);
   ice.querySelector("[data-reset]").addEventListener("click", () => {
     word = "";
     for (const tile of tiles.children) tile.removeAttribute("data-used");

@@ -1,0 +1,49 @@
+{
+  "story": [
+    "What do you think it’s doing at that desk?",
+    "I think I saw the tentacle just as I was falling asleep. I can’t swear I was asleep long enough to call it a dream.",
+    "I remember exactly what I thought the creature was up to. Then I started showing people the painting.",
+    "One person told me how cosy it felt to be in that patch of sunshine with all that grey rain outside. I’d been wondering how on earth I’d managed to get the weather wrong indoors.",
+    "Have you got your own version yet?"
+  ],
+  "notes": [
+    {
+      "label": "My version",
+      "title": "Have you read the title?",
+      "paragraphs": [
+        "<img src=\"assets/paintings/impersonator-book.webp\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"display:block;width:100%;max-width:420px;height:auto\" alt=\"The open book reads “How to impersonate a human”.\">",
+        "I thought it was going to crawl through the screen and pass itself off as one of us.",
+        "There’s a whole book on the subject. What I can’t tell you is whether it’s reading it or writing it."
+      ]
+    },
+    {
+      "label": "A friend’s version",
+      "title": "He felt sorry for it",
+      "paragraphs": [
+        "A friend took one look at the laptop and the manuscript. This was more or less his reaction.",
+        "<i>Poor thing. It made it all the way to another world and it still has to work.</i>",
+        "<img src=\"assets/paintings/impersonator-arm.webp\" width=\"1080\" height=\"1080\" loading=\"lazy\" style=\"display:block;width:100%;max-width:420px;height:auto\" alt=\"A close look at the suckers on the red tentacle above the keyboard.\">"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "title": "The manuscript",
+      "position": "0% 100%"
+    },
+    {
+      "title": "The suckers",
+      "position": "74% 77%"
+    },
+    {
+      "title": "Across the street",
+      "position": "17% 0%"
+    }
+  ],
+  "related": [
+    "waiting-for-gerda",
+    "and-let-the-whole-world-wait",
+    "trespassers-w",
+    "eva-open-the-door"
+  ]
+}
